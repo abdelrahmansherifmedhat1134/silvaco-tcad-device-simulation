@@ -14,7 +14,7 @@ Surface: flat bare silicon, no anti-reflection coating.
 | Case | Suns | Temperature | P<sub>max</sub> (mW/cm²) |
 | --- | --- | --- | --- |
 | Standard AM1.5G | 1.00 | 300 K | 13.09 |
-| Cairo summer | 1.07 | 330 K | 11.77 |
+| Cairo summer | 1.12 (first run used 1.07) | 330 K | Rerun pending |
 | Cairo winter | 0.96 | 300 K | 12.54 |
 
 ![J–V and P–V](figures/04_jv_pv_mpp.png)

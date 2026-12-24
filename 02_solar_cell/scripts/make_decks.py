@@ -26,7 +26,7 @@ def deck(run, SUNS=1, TEMP=300, TAUB='1e-6', WB=200, WE=0.3, sm=1.0, refl=False)
 RUNS = {'run1_coarse': dict(sm=2.0), 'run1_fine': dict(sm=0.5),
         'run6_suns01': dict(SUNS=0.1), 'run6_suns02': dict(SUNS=0.2), 'run6_suns05': dict(SUNS=0.5), 'run6_suns20': dict(SUNS=2.0),
         'run7_T280': dict(TEMP=280), 'run7_T320': dict(TEMP=320), 'run7_T340': dict(TEMP=340), 'run7_T360': dict(TEMP=360),
-        'run8_cairo_summer': dict(SUNS=1.07, TEMP=330),
+        'run8_cairo_summer': dict(SUNS=1.12, TEMP=330),                           # corrected from 1.07, to be rerun
         'run8_cairo_winter': dict(SUNS=0.96),
         'run9_taub_1e7': dict(TAUB='1e-7'), 'run9_taub_1e5': dict(TAUB='1e-5'), 'run9_taub_1e4': dict(TAUB='1e-4'),
         'run9_wb_50': dict(WB=50), 'run9_wb_100': dict(WB=100), 'run9_wb_300': dict(WB=300), 'run9_we_01': dict(WE=0.1), 'run9_we_10': dict(WE=1.0)}

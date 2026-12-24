@@ -1,10 +1,10 @@
-# RUN run8_cairo_summer: SUNS=1.07 TEMP=330 TAUB=1e-6 W_B=200 W_E=0.3 reflection=off
+# RUN run8_cairo_summer: SUNS=1.12 TEMP=330 TAUB=1e-6 W_B=200 W_E=0.3 reflection=off
 go atlas
 set NDE=1e19
 set NAB=1e16
 set TAUE=1e-7
 set TAUB=1e-6
-set SUNS=1.07
+set SUNS=1.12
 set TEMP=330
 
 mesh space.mult=1.0 width=1e8

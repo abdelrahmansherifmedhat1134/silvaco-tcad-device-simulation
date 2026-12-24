@@ -1,0 +1,27 @@
+gate,run,brief_section,L_um,purpose,approx_nodes,outputs
+1,A0,1,1.0,Smoke test and structure,9577,A0_eq.str A0_VD005.log
+1,A1_L100_coarse,1,1.0,"Mesh check, L=1.0, coarse",2444,A1_L100_coarse_VD005.log A1_L100_coarse_VD100.log
+1,A1_L100_fine,1,1.0,"Mesh check, L=1.0, fine",19424,A1_L100_fine_VD005.log A1_L100_fine_VD100.log
+1,A1_L010_coarse,1,0.1,"Mesh check, L=0.1, coarse",1524,A1_L010_coarse_VD005.log A1_L010_coarse_VD100.log
+1,A1_L010_fine,1,0.1,"Mesh check, L=0.1, fine",12035,A1_L010_fine_VD005.log A1_L010_fine_VD100.log
+2,B1_B2,2,1.0,"Bands, carriers, fields; four VG at VD=0, then VD=1 V",9577,B1_VG0000.str B1_VGm150.str B1_VG0030.str B1_VG0120.str B2_VG0120_VD100.str
+2,C1_L100,3a 3b 3d 5,1.0,"Transfer curves, L=1.0",9577,C1_L100_eq.str C1_L100_VD005.log C1_L100_VD100.log
+2,C2,3c,1.0,Output curves,9577,C2_VG080.log C2_VG100.log C2_VG120.log
+2,D1,4,1.0,"MOSFET C-V, 1 MHz",9577,D1.log D1_cgg.dat
+3,E1_L025,5,0.25,"Transfer curves, L=0.25",7250,E1_L025_VD005.log E1_L025_VD100.log
+3,E1_L010,5,0.1,"Transfer curves, L=0.1",5943,E1_L010_VD005.log E1_L010_VD100.log
+3,E2,5,0.1,Barrier at VG=0.0 V (set with --e2vg),5943,E2_VD005.str E2_VD100.str
+4,S4_R1,beyond,0.1,Rescue: Oxide 2 nm,5595,S4_R1_VD005.log S4_R1_VD100.log
+4,S4_R2,beyond,0.1,Rescue: Body 5e17,5943,S4_R2_VD005.log S4_R2_VD100.log
+4,S4_R3,beyond,0.1,Rescue: Oxide 2 nm + body 5e17,5595,S4_R3_VD005.log S4_R3_VD100.log
+4,S4_R4,beyond,0.1,"Rescue: Double gate, 20 nm film",3328,S4_R4_VD005.log S4_R4_VD100.log
+4,S3,beyond,1.0,"Body bias -0.5, -1, -2 V",9577,S3_VBm050.log S3_VBm100.log S3_VBm200.log
+4,S1,beyond,1.0,Constant mobility 300,9577,S1_VD005.log
+5,S2_HF,optional,1.0,"MOS capacitor, 1 MHz",9577,S2_HF.log S2_HF_cgg.dat
+5,S2_LF,optional,1.0,"MOS capacitor, 0.01 Hz",9577,S2_LF.log S2_LF_cgg.dat
+5,S5_L100,optional,1.0,"Barrier landscape, L=1.0 (E2 gives L=0.10)",9577,S5_L100_VD005.str S5_L100_VD100.str
+5,S6_L050,optional,0.5,"Roll-off, L=0.5",8372,S6_L050_VD005.log S6_L050_VD100.log
+5,S6_L018,optional,0.18,"Roll-off, L=0.18",6756,S6_L018_VD005.log S6_L018_VD100.log
+5,S6_L013,optional,0.13,"Roll-off, L=0.13",6294,S6_L013_VD005.log S6_L013_VD100.log
+5,S7_T330,optional,1.0,"Hot device, 330 K",9577,S7_T330_VD005.log S7_T330_VD100.log
+5,S7_T358,optional,1.0,"Hot device, 358 K",9577,S7_T358_VD005.log S7_T358_VD100.log

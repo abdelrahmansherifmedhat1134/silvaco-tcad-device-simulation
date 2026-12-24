@@ -1,0 +1,41 @@
+# Execution log
+
+## Decisions (2026-12-24)
+- Scope: we run all ATLAS simulations and report their results. Hand analysis belongs to the other teammates.
+- Headline standouts: S4, rescue the 0.10 um transistor, and S3, reverse-engineer our own device.
+- Kept as a small core run: S1, constant mobility, because it supports brief section 3(d).
+- Optional, only after Gate 4: S2 MOS capacitor, S5 barrier landscape, S6 roll-off curve, S7 hot device.
+- Not prepared: S8, second simulator.
+- Silicon permittivity set to 11.7 to match the brief (ATLAS default is 11.8).
+- Fine mesh check uses space.mult = 0.7, not 0.5, to keep the node count near 20,000.
+
+## Gate 1: foundation
+- [ ] A0 runs with no errors or convergence failures
+- [ ] A0 run-time output lists CVT, SRH and Fermi statistics, 300 K, permittivity 11.7
+- [ ] Is field-dependent mobility (velocity saturation) on? Write it here:
+- [ ] ni, Eg, Nc, Nv and affinity copied here and sent to the hand-analysis team:
+- [ ] Figure 01 shows the correct structure
+- [ ] analyze.py passes A0
+- [ ] Gate 1 batch done. The mesh check is judged once C1_L100 and E1_L010 exist
+
+## Gate 2: long channel (B1_B2, C1_L100, C2, D1)
+- [ ] Batch done, L100 mesh check passes, Vth, SS and Cgg pass or are explained
+- [ ] D1_cgg.dat exists (if not, export Cgg against VG from TonyPlot under that name)
+
+## Gate 3: short channel (E1, then E2)
+- [ ] _batch_gate3_curves done, L010 mesh check passes
+- [ ] No "already above 1e-7" warning, or start voltage lowered and noted
+- [ ] Barrier gate voltage chosen and written here:
+- [ ] _batch_gate3_barrier done
+
+**All required work is complete here. Do not start Gate 4 before this line.**
+
+## Gate 4: core standouts (S4, S3, S1)
+- [ ] Batch done. If S4_R4 fails to converge, run the others singly and return to it
+
+## Gate 5: optional
+- [ ] _batch_gate5_optional and _batch_gate5_barrier
+
+## Problems and fixes
+| Date | Run | Problem | Fix |
+| --- | --- | --- | --- |

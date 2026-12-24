@@ -1,0 +1,75 @@
+go atlas
+
+# ================= PARAMETERS =================
+set NDE=1e19
+set NAB=1e16
+set TAUE=1e-7
+set TAUB=1e-6
+set TEMP=300
+
+# ================= VARIABLE-RESOLUTION MESH =================
+mesh space.mult=1.0 width=1e8
+x.mesh loc=0.0   spac=0.5
+x.mesh loc=1.0   spac=0.5
+y.mesh loc=0.00  spac=0.002
+y.mesh loc=0.25  spac=0.005
+y.mesh loc=0.30  spac=0.001
+y.mesh loc=0.60  spac=0.01
+y.mesh loc=5.0   spac=0.2
+y.mesh loc=30.0  spac=2.0
+y.mesh loc=150.0 spac=10.0
+y.mesh loc=200.3 spac=0.5
+
+# ================= STRUCTURE =================
+region num=1 silicon x.min=0 x.max=1 y.min=0.0 y.max=0.3
+region num=2 silicon x.min=0 x.max=1 y.min=0.3 y.max=200.3
+
+electrode name=cathode top
+electrode name=anode   bottom
+
+doping uniform n.type conc=$NDE region=1
+doping uniform p.type conc=$NAB region=2
+
+# ================= MATERIAL / MODELS =================
+material region=1 taun0=$TAUE taup0=$TAUE index.file=si_nk.txt
+material region=2 taun0=$TAUB taup0=$TAUB index.file=si_nk.txt
+mobility region=1 mun=100  mup=70
+mobility region=2 mun=1250 mup=420
+models srh temperature=$TEMP
+
+# ================= MONOCHROMATIC LIGHT =================
+beam num=2 x.origin=0.5 y.origin=-1.0 angle=90 front.refl
+
+method newton trap
+output opt.int
+solve init
+
+# ---------- Run 5: G(x) at selected wavelengths (short circuit) ----------
+solve b2=1 lambda=0.40
+save outf=g_400.str
+
+solve b2=1 lambda=0.60
+save outf=g_600.str
+
+solve b2=1 lambda=0.80
+save outf=g_800.str
+
+solve b2=1 lambda=1.00
+save outf=g_1000.str
+
+# ---------- Run 4: spectral response (short circuit, V=0) ----------
+log outf=qe.log
+solve b2=1 beam=2 lambda=0.30 wstep=0.01 wfinal=1.20
+log off
+
+extract init infile="qe.log"
+extract name="EQE" curve(elect."optical wavelength", \
+        -i."anode"/elect."source photo current") outf="eqe.dat"
+extract name="IQE" curve(elect."optical wavelength", \
+        -i."anode"/elect."available photo current") outf="iqe.dat"
+extract name="Refl" curve(elect."optical wavelength", \
+        1.0 - elect."available photo current"/elect."source photo current") outf="refl.dat"
+
+tonyplot -overlay eqe.dat iqe.dat refl.dat
+tonyplot g_400.str g_600.str g_800.str g_1000.str
+quit

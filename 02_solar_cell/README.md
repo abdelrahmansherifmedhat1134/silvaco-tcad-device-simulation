@@ -4,7 +4,7 @@ An n⁺/p silicon cell simulated in ATLAS under AM1.5G, as originally reported.
 
 | Metric | Hand analysis | ATLAS |
 | --- | --- | --- |
-| J<sub>sc</sub> (mA/cm²) | 29.52 (matched input) | 29.52 |
+| J<sub>sc</sub> (mA/cm²) | 29.50 (calculated independently) | 29.52 |
 | V<sub>oc</sub> (V) | 0.5467 | 0.5462 |
 | Fill factor (%) | 81.55 | 81.18 |
 | Efficiency (%) | 13.16 | 13.09 |

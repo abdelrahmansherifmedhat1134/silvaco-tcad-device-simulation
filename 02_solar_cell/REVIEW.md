@@ -23,3 +23,9 @@ The original version is still in the commit history, and each fix below is a sep
 **What it means:** 13.09% describes a cell with a perfect anti-reflection coating. Bare silicon gives about 8.4%. The baseline and sweeps are still valid, but only for a reflection-free surface.
 
 **Fixed:** every result now states its surface condition, and `run3_with_reflection.in` is ready to confirm the bare-silicon value directly.
+
+## 4. J<sub>sc</sub> had never really been tested
+
+**Found:** the theory column took its J<sub>sc</sub> from the simulation, so that agreement was guaranteed. V<sub>oc</sub> and efficiency inherited the same number.
+
+**Fixed:** `scripts/theory.py` now calculates J<sub>sc</sub> from the solar spectrum, silicon's optical data and the device design alone. It gives 29.50 mA/cm² against 29.52 from ATLAS. The simulation passes a test it had not faced before.

@@ -1,0 +1,86 @@
+go atlas
+
+# MESH DEFINITION
+mesh space.mult=1.0
+
+x.mesh loc=0.0   spac=2.0
+x.mesh loc=35.0  spac=1.0
+x.mesh loc=47.0  spac=0.2
+x.mesh loc=49.5  spac=0.02
+x.mesh loc=50.0  spac=0.005
+x.mesh loc=51.0  spac=0.02
+x.mesh loc=54.0  spac=0.05
+x.mesh loc=65.0  spac=1.0
+x.mesh loc=100.0 spac=2.0
+
+y.mesh loc=0.0   spac=0.5
+y.mesh loc=1.0   spac=0.5
+
+# REGION & CONTACTS
+region num=1 silicon
+
+electrode name=anode   x.min=0.0   x.max=0.0   y.min=0.0 y.max=1.0
+electrode name=cathode x.min=100.0 x.max=100.0 y.min=0.0 y.max=1.0
+
+# DOPING PROFILE
+doping uniform p.type conc=1e17 x.min=0.0  x.max=50.0
+doping uniform n.type conc=1e16 x.min=50.0 x.max=100.0
+
+# PHYSICAL MODELS (Impact Ionization + Auger)
+models conmob fldmob srh auger print temperature=300
+impact selb
+method newton trap climit=1e-4
+
+output con.band val.band qfn qfp e.field ex.field \
+       j.electron j.hole j.conduction j.total \
+       j.drift j.diffusion impact recomb charge
+
+# CASE: THERMAL EQUILIBRIUM (Va = 0 V)
+solve init
+save outf=pn_eq.str
+
+# CASE: FORWARD BIAS SWEEP (0 V to +0.9 V)
+log outf=pn_fwd_iv.log
+solve vanode=0.0  vstep=0.02 vfinal=0.20 name=anode
+save outf=pn_fwd_0p2.str
+solve vanode=0.22 vstep=0.02 vfinal=0.40 name=anode
+save outf=pn_fwd_0p4.str
+solve vanode=0.42 vstep=0.02 vfinal=0.60 name=anode
+save outf=pn_fwd_0p6.str
+solve vanode=0.62 vstep=0.02 vfinal=0.80 name=anode
+save outf=pn_fwd_0p8.str
+solve vanode=0.82 vstep=0.02 vfinal=0.90 name=anode
+log off
+
+# CASE: REVERSE BIAS SWEEP (0 V to -5.0 V)
+solve init
+log outf=pn_rev_iv.log
+solve vanode=0.0  vstep=-0.1 vfinal=-1.0 name=anode
+save outf=pn_rev_1p0.str
+solve vanode=-1.1 vstep=-0.1 vfinal=-2.0 name=anode
+save outf=pn_rev_2p0.str
+solve vanode=-2.2 vstep=-0.2 vfinal=-5.0 name=anode
+save outf=pn_rev_5p0.str
+log off
+
+# CASE: REVERSE AVALANCHE BREAKDOWN SWEEP (0 V to -V_BR)
+solve init
+method newton trap maxtraps=10 itlimit=40 climit=1e-4
+log outf=pn_rev_breakdown.log
+
+solve vanode=0.0
+solve vanode=-0.5  vstep=-0.5 vfinal=-5.0  name=anode
+solve vanode=-7.0  vstep=-2.0 vfinal=-49.0 name=anode
+solve vanode=-50.0
+
+contact name=anode current
+solve ianode=-1e-13
+solve ianode=-1.5e-13 istep=1.5 imult ifinal=-1e-5 name=anode
+save outf=pn_rev_bd.str
+log off
+
+# BREAKDOWN VOLTAGE EXTRACTION (at I = -1e-6 A/um)
+extract init infile="pn_rev_breakdown.log"
+extract name="V_BR" x.val from curve(v."anode", i."anode") where y.val=-1e-6
+
+quit

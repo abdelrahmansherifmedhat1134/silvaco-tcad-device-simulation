@@ -9,7 +9,7 @@ An n⁺/p silicon cell simulated in ATLAS under AM1.5G, as originally reported.
 | Fill factor (%) | 81.55 | 81.18 |
 | Efficiency (%) | 13.16 | 13.09 |
 
-Surface: flat bare silicon, no anti-reflection coating.
+Surface: reflection switched off, equivalent to a perfect anti-reflection coating. Bare silicon would give about 8.4%.
 
 | Case | Suns | Temperature | P<sub>max</sub> (mW/cm²) |
 | --- | --- | --- | --- |

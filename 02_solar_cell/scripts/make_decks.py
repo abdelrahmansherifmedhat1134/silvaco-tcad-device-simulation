@@ -24,6 +24,7 @@ def deck(run, SUNS=1, TEMP=300, TAUB='1e-6', WB=200, WE=0.3, sm=1.0, refl=False)
         'extract name="Eff"  100*$"Pmax"/(0.1*$SUNS)', 'quit', ''])
 
 RUNS = {'run1_coarse': dict(sm=2.0), 'run1_fine': dict(sm=0.5),
+        'run3_with_reflection': dict(refl=True),                                  # to be run
         'run6_suns01': dict(SUNS=0.1), 'run6_suns02': dict(SUNS=0.2), 'run6_suns05': dict(SUNS=0.5), 'run6_suns20': dict(SUNS=2.0),
         'run7_T280': dict(TEMP=280), 'run7_T320': dict(TEMP=320), 'run7_T340': dict(TEMP=340), 'run7_T360': dict(TEMP=360),
         'run8_cairo_summer': dict(SUNS=1.12, TEMP=330),                           # corrected from 1.07, to be rerun

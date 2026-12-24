@@ -1,0 +1,50 @@
+# RUN run7_T320: SUNS=1 TEMP=320 TAUB=1e-6 W_B=200 W_E=0.3 reflection=off
+go atlas
+set NDE=1e19
+set NAB=1e16
+set TAUE=1e-7
+set TAUB=1e-6
+set SUNS=1
+set TEMP=320
+
+mesh space.mult=1.0 width=1e8
+x.mesh loc=0.0 spac=0.5
+x.mesh loc=1.0 spac=0.5
+y.mesh loc=0 spac=0.002
+y.mesh loc=0.25 spac=0.005
+y.mesh loc=0.3 spac=0.001
+y.mesh loc=0.6 spac=0.01
+y.mesh loc=5 spac=0.2
+y.mesh loc=30 spac=2
+y.mesh loc=150 spac=10
+y.mesh loc=200.3 spac=0.5
+
+region num=1 silicon x.min=0 x.max=1 y.min=0.0 y.max=0.3
+region num=2 silicon x.min=0 x.max=1 y.min=0.3 y.max=200.3
+electrode name=cathode top
+electrode name=anode bottom
+doping uniform n.type conc=$NDE region=1
+doping uniform p.type conc=$NAB region=2
+
+material region=1 taun0=$TAUE taup0=$TAUE index.file=../si_nk.txt
+material region=2 taun0=$TAUB taup0=$TAUB index.file=../si_nk.txt
+mobility region=1 mun=100 mup=70
+mobility region=2 mun=1250 mup=420
+models srh temperature=$TEMP
+
+beam num=1 x.origin=0.5 y.origin=-1.0 angle=90 power.file=../am15g.spec \
+     wavel.start=0.30 wavel.end=1.20 wavel.num=91
+method newton trap
+
+solve init
+solve b1=$SUNS
+log outf=run7_T320.log
+solve vanode=0.0 vstep=0.005 vfinal=0.75 name=anode
+log off
+
+extract init infile="run7_T320.log"
+extract name="Jsc"  y.val from curve(v."anode", -i."anode") where x.val=0.0
+extract name="Voc"  x.val from curve(v."anode", -i."anode") where y.val=0.0
+extract name="Pmax" max(curve(v."anode", -v."anode"*i."anode"))
+extract name="Eff"  100*$"Pmax"/(0.1*$SUNS)
+quit

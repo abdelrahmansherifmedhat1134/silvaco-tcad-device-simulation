@@ -3,6 +3,9 @@
 *.log
 results.final
 .*/deckbuild/
+# Local only: reports, brief, raw results, old copies
+private/
+_to_delete/
 # Course and private material
 *.pdf
 *.docx

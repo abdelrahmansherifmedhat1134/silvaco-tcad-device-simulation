@@ -9,8 +9,11 @@
 - Silicon permittivity set to 11.7 to match the brief (ATLAS default is 11.8).
 - Fine mesh check uses space.mult = 0.7, not 0.5, to keep the node count near 20,000.
 
-- Source and drain contacts end 50 nm from the gate edge; the n+ regions stay 0.2 um long and aligned with the gate. Same offset in every device.
-- Python for the main curves, plus TonyPlot views of the structure, one depth cutline, one channel cutline and one ID-VG overlay.
+- Execution mode: decks are run by the user in DeckBuild. Command-line runs only when explicitly asked (A0 was one).
+- Gate 1 cadence: A0 first; if it passes, run all A1 decks, then pause for review.
+- Contact spacing: source and drain metal ends 50 nm from the gate edge in every device; the n+ regions stay 0.2 um long and aligned with the gate. This avoids metal at the channel edge (extra gate capacitance, pinned carrier density). Cost is about 20 ohm per side: under 1% of on-resistance at L = 1 um, 5 to 10% at 0.10 um, so note it beside short-channel on-currents. Negligible for Vth, SS and DIBL.
+- ni rule: within 2% of 1.45e10 keep analyze.py as is; otherwise find the cause and update NI and the hand estimates together. A0 printed 1.45e10, so no change.
+- Plots: Python for the main curves, plus one TonyPlot view each of the structure, a depth cutline, a channel cutline and an ID-VG overlay.
 
 ## Gate 1: foundation
 - [x] A0 runs to the end. The first drain step needed smaller steps; fixed in the decks (step log, step 2)

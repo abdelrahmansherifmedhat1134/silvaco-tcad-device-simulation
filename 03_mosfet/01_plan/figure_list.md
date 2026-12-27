@@ -16,4 +16,4 @@
 | Beyond | 15_reverse_engineering | C1_L100, D1, S3 |
 | Optional | 16_barrier_landscape, 17_rolloff, 18_temperature | S5, S6, S7 |
 
-The brief asks for TonyPlot "where appropriate". Ask the TA whether Python plots are accepted for curves.
+Decision: Python for the main curves, plus one TonyPlot view each of (1) the structure (`A0_eq.str`), (2) a depth cutline, (3) a channel cutline and (4) an ID-VG overlay.

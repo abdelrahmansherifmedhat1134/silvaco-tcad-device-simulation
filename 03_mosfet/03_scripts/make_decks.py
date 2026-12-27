@@ -56,7 +56,7 @@ def idvg(run, vg0, vds=(0.05, 1.0), eq=False):
     o = []
     for vd in vds:
         o += ['solve init'] + ([f'save outf={run}_eq.str'] if eq and vd == vds[0] else [])
-        o += go('drain', 0, .05, .05) + (go('drain', .05, vd, .1) if vd > .05 else [])
+        o += go('drain', 0, .05, .005) + (go('drain', .05, vd, .1) if vd > .05 else [])
         o += go('gate', 0, vg0, .1)
         o += [f'log outf={run}_VD{int(round(vd * 100)):03d}.log',
               f'solve vgate={vg0:.4g} vstep=0.025 vfinal=1.5 name=gate', 'log off']
@@ -67,7 +67,7 @@ def cv(run, freq):
         f'extract init infile="{run}.log"',
         f'extract name="Cgg" curve(v."gate", c."gate""gate") outf="{run}_cgg.dat"']
 def barrier(run, vg):
-    o = ['solve init'] + go('gate', 0, vg, .1) + go('drain', 0, .05, .05) + [f'save outf={run}_VD005.str']
+    o = ['solve init'] + go('gate', 0, vg, .1) + go('drain', 0, .05, .005) + [f'save outf={run}_VD005.str']
     return o + go('drain', .05, 1, .1) + [f'save outf={run}_VD100.str']
 
 def runs(e2vg):
@@ -81,7 +81,7 @@ def runs(e2vg):
     # Gate 2
     b = ['solve init', 'save outf=B1_VG0000.str'] + go('gate', 0, -1.5, .1) + ['save outf=B1_VGm150.str', 'solve init'] \
         + go('gate', 0, .3, .1) + ['save outf=B1_VG0030.str'] + go('gate', .3, 1.2, .1) + ['save outf=B1_VG0120.str'] \
-        + go('drain', 0, .05, .05) + go('drain', .05, 1, .1) + ['save outf=B2_VG0120_VD100.str']
+        + go('drain', 0, .05, .005) + go('drain', .05, 1, .1) + ['save outf=B2_VG0120_VD100.str']
     add(2, 'B1_B2', '2', {}, b, 'Bands, carriers, fields; four VG at VD=0, then VD=1 V')
     add(2, 'C1_L100', '3a 3b 3d 5', {}, idvg('C1_L100', 0, eq=True), 'Transfer curves, L=1.0')
     c = []
@@ -100,7 +100,7 @@ def runs(e2vg):
         add(4, r, 'beyond', dict(L=.1, **d), idvg(r, -.5), 'Rescue: ' + n)
     s = []
     for vb in (.5, 1.0, 2.0):
-        s += ['solve init'] + go('substrate', 0, -vb, .1) + ['solve vdrain=0.05', f'log outf=S3_VBm{int(vb*100):03d}.log',
+        s += ['solve init'] + go('substrate', 0, -vb, .1) + go('drain', 0, .05, .005) + [ f'log outf=S3_VBm{int(vb*100):03d}.log',
               'solve vgate=0 vstep=0.025 vfinal=1.5 name=gate', 'log off']
     add(4, 'S3', 'beyond', {}, s, 'Body bias -0.5, -1, -2 V')
     add(4, 'S1', 'beyond', dict(mob=300), idvg('S1', 0, (.05,)), 'Constant mobility 300')
@@ -128,6 +128,16 @@ if __name__ == '__main__':
         rows.append([int(gate), run, brief, L, note, nodes, ' '.join(outs)])
     for k, t in batch.items():
         with open(os.path.join(SIM, f'_batch_{k}.in'), 'w', newline='\n') as f: f.write('\n'.join(t + ['quit']) + '\n')
+    # Double-click runners: call DeckBuild from the Silvaco tools folder, one deck at a time, skipping finished runs
+    for name, gates, title in (('RUN_1_required.bat', (1, 2, 3), 'Gates 1 to 3, required curves'), ('RUN_2_barrier_and_standouts.bat', (3.5, 4, 5, 5.5), 'Barrier runs, core standouts, optional studies')):
+        sel = [r[1] for r in runs(a.e2vg) if r[0] in gates]
+        b = ['@echo off', 'cd /d "%~dp0"', f'title {title}', 'set DB=C:\\sedatools\\exe\\deckbuild.exe', 'if not exist "%DB%" (echo DeckBuild not found at %DB% & pause & exit /b)']
+        for k, r in enumerate(sel, 1): b += [f'call :one {r} {k} {len(sel)}']
+        b += ['echo.', 'echo ALL DONE. You can close this window.', 'pause', 'exit /b', ':one',
+              'if exist %1.out (findstr /c:"finished at" %1.out >nul && (echo [%2/%3] %1 already finished, skipped & exit /b))',
+              'echo [%2/%3] %1 started %time:~0,8%', 'start "" /wait /b "%DB%" -run %1.in -outfile %1.out >nul 2>&1',
+              'findstr /c:"finished at" %1.out >nul && (echo        finished %time:~0,8%) || (echo        PROBLEM: see %1.out)', 'exit /b']
+        with open(os.path.join(SIM, name), 'w', newline='\r\n') as f: f.write('\n'.join(b) + '\n')
     with open(os.path.join(HERE, '..', '01_plan', 'run_manifest.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['gate', 'run', 'brief_section', 'L_um', 'purpose', 'approx_nodes', 'outputs']); w.writerows(rows)
     for r in rows: print(f'gate {r[0]}  {r[1]:16s} ~{r[5]:6d} nodes  {r[4]}')

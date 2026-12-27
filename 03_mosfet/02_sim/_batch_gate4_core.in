@@ -30,13 +30,13 @@ models cvt srh fermi temperature=300 print
 method newton trap maxtraps=10 climit=1e-4
 output con.band val.band qfn qfp e.field ex.field ey.field e.mobility
 solve init
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 solve vgate=-0.1 vstep=-0.1 vfinal=-0.5 name=gate
 log outf=S4_R1_VD005.log
 solve vgate=-0.5 vstep=0.025 vfinal=1.5 name=gate
 log off
 solve init
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 solve vdrain=0.145 vstep=0.095 vfinal=1 name=drain
 solve vgate=-0.1 vstep=-0.1 vfinal=-0.5 name=gate
 log outf=S4_R1_VD100.log
@@ -75,13 +75,13 @@ models cvt srh fermi temperature=300 print
 method newton trap maxtraps=10 climit=1e-4
 output con.band val.band qfn qfp e.field ex.field ey.field e.mobility
 solve init
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 solve vgate=-0.1 vstep=-0.1 vfinal=-0.5 name=gate
 log outf=S4_R2_VD005.log
 solve vgate=-0.5 vstep=0.025 vfinal=1.5 name=gate
 log off
 solve init
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 solve vdrain=0.145 vstep=0.095 vfinal=1 name=drain
 solve vgate=-0.1 vstep=-0.1 vfinal=-0.5 name=gate
 log outf=S4_R2_VD100.log
@@ -120,13 +120,13 @@ models cvt srh fermi temperature=300 print
 method newton trap maxtraps=10 climit=1e-4
 output con.band val.band qfn qfp e.field ex.field ey.field e.mobility
 solve init
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 solve vgate=-0.1 vstep=-0.1 vfinal=-0.5 name=gate
 log outf=S4_R3_VD005.log
 solve vgate=-0.5 vstep=0.025 vfinal=1.5 name=gate
 log off
 solve init
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 solve vdrain=0.145 vstep=0.095 vfinal=1 name=drain
 solve vgate=-0.1 vstep=-0.1 vfinal=-0.5 name=gate
 log outf=S4_R3_VD100.log
@@ -168,13 +168,13 @@ models cvt srh fermi temperature=300 print
 method newton trap maxtraps=10 climit=1e-4
 output con.band val.band qfn qfp e.field ex.field ey.field e.mobility
 solve init
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 solve vgate=-0.1 vstep=-0.1 vfinal=-0.5 name=gate
 log outf=S4_R4_VD005.log
 solve vgate=-0.5 vstep=0.025 vfinal=1.5 name=gate
 log off
 solve init
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 solve vdrain=0.145 vstep=0.095 vfinal=1 name=drain
 solve vgate=-0.1 vstep=-0.1 vfinal=-0.5 name=gate
 log outf=S4_R4_VD100.log
@@ -214,19 +214,19 @@ method newton trap maxtraps=10 climit=1e-4
 output con.band val.band qfn qfp e.field ex.field ey.field e.mobility
 solve init
 solve vsubstrate=-0.1 vstep=-0.1 vfinal=-0.5 name=substrate
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 log outf=S3_VBm050.log
 solve vgate=0 vstep=0.025 vfinal=1.5 name=gate
 log off
 solve init
 solve vsubstrate=-0.1 vstep=-0.1 vfinal=-1 name=substrate
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 log outf=S3_VBm100.log
 solve vgate=0 vstep=0.025 vfinal=1.5 name=gate
 log off
 solve init
 solve vsubstrate=-0.1 vstep=-0.1 vfinal=-2 name=substrate
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 log outf=S3_VBm200.log
 solve vgate=0 vstep=0.025 vfinal=1.5 name=gate
 log off
@@ -264,7 +264,7 @@ mobility mun=300 mup=100
 method newton trap maxtraps=10 climit=1e-4
 output con.band val.band qfn qfp e.field ex.field ey.field e.mobility
 solve init
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 log outf=S1_VD005.log
 solve vgate=0 vstep=0.025 vfinal=1.5 name=gate
 log off

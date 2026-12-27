@@ -9,13 +9,16 @@
 - Silicon permittivity set to 11.7 to match the brief (ATLAS default is 11.8).
 - Fine mesh check uses space.mult = 0.7, not 0.5, to keep the node count near 20,000.
 
+- Source and drain contacts end 50 nm from the gate edge; the n+ regions stay 0.2 um long and aligned with the gate. Same offset in every device.
+- Python for the main curves, plus TonyPlot views of the structure, one depth cutline, one channel cutline and one ID-VG overlay.
+
 ## Gate 1: foundation
-- [ ] A0 runs with no errors or convergence failures
-- [ ] A0 run-time output lists CVT, SRH and Fermi statistics, 300 K, permittivity 11.7
-- [ ] Is field-dependent mobility (velocity saturation) on? Write it here:
-- [ ] ni, Eg, Nc, Nv and affinity copied here and sent to the hand-analysis team:
-- [ ] Figure 01 shows the correct structure
-- [ ] analyze.py passes A0
+- [x] A0 runs to the end. The first drain step needed smaller steps; fixed in the decks (step log, step 2)
+- [x] A0 run-time output lists CVT, SRH and Fermi statistics, 300 K, permittivity 11.7
+- [x] Is field-dependent mobility (velocity saturation) on? Yes
+- [ ] Send to the hand-analysis team: ni 1.45e10, Eg 1.08 eV, Nc 2.8e19, Nv 1.04e19, affinity 4.17 eV, permittivity 11.7
+- [x] Figure 01 shows the correct structure
+- [x] analyze.py passes A0
 - [ ] Gate 1 batch done. The mesh check is judged once C1_L100 and E1_L010 exist
 
 ## Gate 2: long channel (B1_B2, C1_L100, C2, D1)

@@ -30,12 +30,12 @@ models cvt srh fermi temperature=300 print
 method newton trap maxtraps=10 climit=1e-4
 output con.band val.band qfn qfp e.field ex.field ey.field e.mobility
 solve init
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 log outf=A1_L100_coarse_VD005.log
 solve vgate=0 vstep=0.025 vfinal=1.5 name=gate
 log off
 solve init
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 solve vdrain=0.145 vstep=0.095 vfinal=1 name=drain
 log outf=A1_L100_coarse_VD100.log
 solve vgate=0 vstep=0.025 vfinal=1.5 name=gate

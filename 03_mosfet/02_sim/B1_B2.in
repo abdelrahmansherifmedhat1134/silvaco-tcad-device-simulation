@@ -38,7 +38,7 @@ solve vgate=0.1 vstep=0.1 vfinal=0.3 name=gate
 save outf=B1_VG0030.str
 solve vgate=0.4 vstep=0.1 vfinal=1.2 name=gate
 save outf=B1_VG0120.str
-solve vdrain=0.05
+solve vdrain=0.005 vstep=0.005 vfinal=0.05 name=drain
 solve vdrain=0.145 vstep=0.095 vfinal=1 name=drain
 save outf=B2_VG0120_VD100.str
 quit

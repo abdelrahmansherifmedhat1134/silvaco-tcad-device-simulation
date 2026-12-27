@@ -115,7 +115,7 @@ def runs(e2vg):
     return R
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('--e2vg', type=float, default=0.0); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--e2vg', type=float, default=-0.05); a = ap.parse_args()   # -0.05 V chosen from the E1 results
     os.makedirs(SIM, exist_ok=True); rows, batch = [], {}
     for gate, run, brief, dev, bias, note in runs(a.e2vg):
         d, nodes = device(**dev); L = dev.get('L', 1.0)
@@ -129,7 +129,7 @@ if __name__ == '__main__':
     for k, t in batch.items():
         with open(os.path.join(SIM, f'_batch_{k}.in'), 'w', newline='\n') as f: f.write('\n'.join(t + ['quit']) + '\n')
     # Double-click runners: call DeckBuild from the Silvaco tools folder, one deck at a time, skipping finished runs
-    for name, gates, title in (('RUN_1_required.bat', (1, 2, 3), 'Gates 1 to 3, required curves'), ('RUN_2_barrier_and_standouts.bat', (3.5, 4, 5, 5.5), 'Barrier runs, core standouts, optional studies')):
+    for name, gates, title in (('RUN_1_required.bat', (1, 2, 3), 'Gates 1 to 3, required curves'), ('RUN_2_barrier_and_core.bat', (3.5, 4), 'Barrier plot and core standouts'), ('RUN_3_optional.bat', (5, 5.5), 'Optional studies')):
         sel = [r[1] for r in runs(a.e2vg) if r[0] in gates]
         b = ['@echo off', 'cd /d "%~dp0"', f'title {title}', 'set DB=C:\\sedatools\\exe\\deckbuild.exe', 'if not exist "%DB%" (echo DeckBuild not found at %DB% & pause & exit /b)']
         for k, r in enumerate(sel, 1): b += [f'call :one {r} {k} {len(sel)}']

@@ -10,7 +10,7 @@ gate,run,brief_section,L_um,purpose,approx_nodes,outputs
 2,D1,4,1.0,"MOSFET C-V, 1 MHz",9577,D1.log D1_cgg.dat
 3,E1_L025,5,0.25,"Transfer curves, L=0.25",7250,E1_L025_VD005.log E1_L025_VD100.log
 3,E1_L010,5,0.1,"Transfer curves, L=0.1",5943,E1_L010_VD005.log E1_L010_VD100.log
-3,E2,5,0.1,Barrier at VG=0.0 V (set with --e2vg),5943,E2_VD005.str E2_VD100.str
+3,E2,5,0.1,Barrier at VG=-0.05 V (set with --e2vg),5943,E2_VD005.str E2_VD100.str
 4,S4_R1,beyond,0.1,Rescue: Oxide 2 nm,5595,S4_R1_VD005.log S4_R1_VD100.log
 4,S4_R2,beyond,0.1,Rescue: Body 5e17,5943,S4_R2_VD005.log S4_R2_VD100.log
 4,S4_R3,beyond,0.1,Rescue: Oxide 2 nm + body 5e17,5595,S4_R3_VD005.log S4_R3_VD100.log

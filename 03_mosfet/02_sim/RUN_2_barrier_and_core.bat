@@ -1,23 +1,15 @@
 @echo off
 cd /d "%~dp0"
-title Barrier runs, core standouts, optional studies
+title Barrier plot and core standouts
 set DB=C:\sedatools\exe\deckbuild.exe
 if not exist "%DB%" (echo DeckBuild not found at %DB% & pause & exit /b)
-call :one E2 1 15
-call :one S4_R1 2 15
-call :one S4_R2 3 15
-call :one S4_R3 4 15
-call :one S4_R4 5 15
-call :one S3 6 15
-call :one S1 7 15
-call :one S2_HF 8 15
-call :one S2_LF 9 15
-call :one S5_L100 10 15
-call :one S6_L050 11 15
-call :one S6_L018 12 15
-call :one S6_L013 13 15
-call :one S7_T330 14 15
-call :one S7_T358 15 15
+call :one E2 1 7
+call :one S4_R1 2 7
+call :one S4_R2 3 7
+call :one S4_R3 4 7
+call :one S4_R4 5 7
+call :one S3 6 7
+call :one S1 7 7
 echo.
 echo ALL DONE. You can close this window.
 pause

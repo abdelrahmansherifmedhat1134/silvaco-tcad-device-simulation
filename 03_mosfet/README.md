@@ -4,7 +4,21 @@
 
 **The question:** what happens when a transistor shrinks from 1 µm to 0.10 µm, and how do you fix it?
 
-No simulation results yet. The decks, checks and plotting are ready, and this page will be updated as runs finish.
+**So far:** all long-channel and short-channel curves are done. At 0.10 µm the drain takes over part of the gate's job and off-current rises almost 600,000 times. The repair runs are next.
+
+| L (µm) | V<sub>th</sub> at V<sub>D</sub> = 0.05 V | V<sub>th</sub> at V<sub>D</sub> = 1 V | DIBL (mV/V) | SS (mV/dec) | I<sub>OFF</sub> (A/µm) |
+| --- | --- | --- | --- | --- | --- |
+| 1.00 | 0.457 V | 0.448 V | 10 | 71 | 6.5 × 10⁻¹⁴ |
+| 0.25 | 0.380 V | 0.354 V | 27 | 73 | 1.4 × 10⁻¹² |
+| 0.10 | 0.224 V | 0.049 V | 184 | 95 | 3.8 × 10⁻⁸ |
+
+![Transfer curves at three gate lengths](04_figures/11_short_channel_idvg.png)
+
+**How the gate works:** four gate voltages take the silicon surface from accumulation to strong inversion.
+
+![Energy bands at four gate voltages](04_figures/02_bands_vs_depth.png)
+
+Refining the mesh moves V<sub>th</sub> by 0.1 mV at 1 µm and 1.7 mV at 0.10 µm. Every step is explained in [`01_plan/step_log.md`](01_plan/step_log.md).
 
 | Setting | Value |
 | --- | --- |

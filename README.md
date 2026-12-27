@@ -10,7 +10,7 @@ Three silicon devices simulated in Silvaco ATLAS, each checked against hand anal
 | --- | --- | --- |
 | [**1. PN junction**](01_pn_junction) | Complete | Peak field within 6% of theory at every bias; breakdown at −56.3 V |
 | [**2. Solar cell**](02_solar_cell) | Complete, two reruns pending | Analytical model predicts J<sub>sc</sub> within 0.1% of ATLAS |
-| [**3. MOSFET**](03_mosfet) | In progress | Shrink a transistor until it fails, then repair it |
+| [**3. MOSFET**](03_mosfet) | In progress | Shrinking to 0.10 µm raises off-current almost 600,000 times; repair runs are next |
 
 ## Highlights
 

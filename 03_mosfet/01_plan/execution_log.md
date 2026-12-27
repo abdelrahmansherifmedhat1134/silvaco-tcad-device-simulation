@@ -22,16 +22,16 @@
 - [ ] Send to the hand-analysis team: ni 1.45e10, Eg 1.08 eV, Nc 2.8e19, Nv 1.04e19, affinity 4.17 eV, permittivity 11.7
 - [x] Figure 01 shows the correct structure
 - [x] analyze.py passes A0
-- [ ] Gate 1 batch done. The mesh check is judged once C1_L100 and E1_L010 exist
+- [x] Gate 1 batch done, mesh check passes at L = 1.00 and 0.10 um
 
 ## Gate 2: long channel (B1_B2, C1_L100, C2, D1)
-- [ ] Batch done, L100 mesh check passes, Vth, SS and Cgg pass or are explained
-- [ ] D1_cgg.dat exists (if not, export Cgg against VG from TonyPlot under that name)
+- [x] Batch done, L100 mesh check passes, Vth, SS and Cgg pass
+- [x] D1_cgg.dat exists
 
 ## Gate 3: short channel (E1, then E2)
-- [ ] _batch_gate3_curves done, L010 mesh check passes
-- [ ] No "already above 1e-7" warning, or start voltage lowered and noted
-- [ ] Barrier gate voltage chosen and written here:
+- [x] E1 done, L010 mesh check passes
+- [x] No "already above 1e-7" warning; the -0.5 V start is low enough
+- [x] Barrier gate voltage: VG = -0.05 V. 0.3 V is above threshold at L = 0.10 um (Vth 0.224 V at VD = 0.05 V, 0.049 V at VD = 1 V)
 - [ ] _batch_gate3_barrier done
 
 **All required work is complete here. Do not start Gate 4 before this line.**

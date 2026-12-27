@@ -7,7 +7,7 @@ from silvaco_io import Structure, read_log, read_dat
 import analyze as A
 OUT = os.path.join(A.HERE, '..', '04_figures')
 plt.rcParams.update({'font.size': 11, 'axes.grid': True, 'grid.alpha': .3, 'savefig.dpi': 300, 'lines.linewidth': 1.8, 'figure.constrained_layout.use': True})
-C = ['#1f4e9c', '#d1495b', '#2a9d6f', '#e08e1b', '#6b4fa0']
+AC = C = ['#1f4e9c', '#d1495b', '#2a9d6f', '#e08e1b', '#6b4fa0']
 made, skipped = [], []
 def fig(name, *need):
     def deco(fn):
@@ -79,7 +79,7 @@ def _():
     f, a = plt.subplots(figsize=(7, 4.6))
     for g, c in zip((80, 100, 120), C):
         o = read_log(A.P(f'C2_VG{g:03d}.log')); vd, i = o['V']['drain'], abs(o['I']['drain']); k = A.knee(vd, i); a.plot(vd, i * 1e6, color=c, label=f'$V_G$ = {g/100} V'); a.plot(k, np.interp(k, vd, i) * 1e6, 'o', color=c)
-    a.plot([], [], 'ko', label='Knee (95% of final $I_D$)'); a.set(xlabel='$V_D$ (V)', ylabel='$I_D$ (µA/µm)'); a.legend(); return f
+    a.plot([], [], 'ko', label='Knee (95% of final $I_D$)'); a.set(xlabel='$V_D$ (V)', ylabel='$I_D$ (µA/µm)'); a.set_ylim(0, 82); a.legend(loc='upper left', ncol=2); return f
 @fig('09_long_channel_comparison', 'C1_L100_VD005.log')
 def _():
     v, i = A.idvg('C1_L100_VD005'); vt = A.vth_lin(v, i)[0]; f, a = plt.subplots(figsize=(7, 4.6)); a.plot(v, i * 1e6, color=C[0], label='ATLAS, CVT mobility')
@@ -91,7 +91,9 @@ def _():
     f, a = plt.subplots(figsize=(7, 4.6)); v, c = read_dat(A.P('D1_cgg.dat')); a.plot(v, abs(c) * 1e15, color=C[0], label='MOSFET, 1 MHz')
     for r, l, k in (('S2_HF', 'MOS capacitor, 1 MHz', C[1]), ('S2_LF', 'MOS capacitor, 0.01 Hz', C[2])):
         if A.have(r + '_cgg.dat'): v, c = read_dat(A.P(r + '_cgg.dat')); a.plot(v, abs(c) * 1e15, '--', color=k, label=l)
-    a.axhline(6.906, color='k', ls=':', label='$C_{ox}WL$ = 6.91 fF/µm'); a.set(xlabel='$V_G$ (V)', ylabel='$C_{gg}$ (fF/µm)', ylim=(0, None)); a.legend(); return f
+    a.axhline(6.906, color='k', ls=':', label='$C_{ox}WL$ = 6.91 fF/µm'); a.set(xlabel='$V_G$ (V)', ylabel='$C_{gg}$ (fF/µm)', ylim=(0, 9.2))
+    for x0, x1, c, t in ((-2, -.63, AC[1], 'Accumulation'), (-.63, .46, AC[0], 'Depletion'), (.46, 1.5, AC[2], 'Inversion')): a.axvspan(x0, x1, color=c, alpha=.08, lw=0); a.text((x0 + x1) / 2, 7.25, t, ha='center')
+    a.legend(loc='upper center', ncol=2, fontsize=9); return f
 def overlay(items, title=None):
     f, a = plt.subplots(figsize=(7.6, 5))
     for (r, l), c in zip(items, C):

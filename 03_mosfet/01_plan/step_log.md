@@ -124,7 +124,7 @@ All seven decks finished with no convergence problems, the double gate included.
 | 2 nm, at the surface | 0.42 eV | 0.34 eV | 83 meV |
 | 20 nm | 0.48 eV | 0.33 eV | 146 meV |
 
-**Finding:** at VD = 1 V the easiest path is about 10 nm below the surface, not at it. The gate controls the surface best, so the drain wins further down.
+**Finding:** at VD = 1 V the easiest path is about 14 nm below the surface, not at it. The gate controls the surface best, so the drain wins further down.
 
 **Link to DIBL:** the threshold moved 175 mV. The barrier drop is smaller because the gate only passes on part of its voltage: at 0.10 µm it takes 1.6 to 2.4 mV of gate voltage to move the barrier by 1 meV.
 
@@ -223,7 +223,7 @@ At 1 µm the drain cannot reach the hill at all. At 0.10 µm it pulls it down.
 | 0.10 | 0.224 | 0.322 | 184 | 95 | 3.8 × 10⁻⁸ | 128 |
 
 - **Shrinking stops paying between 0.13 and 0.18 µm.** At equal leakage the drive current peaks there, then falls 38% at 0.10 µm.
-- **The hand rule was close.** Brews' formula predicted 0.18 µm as the shortest well-behaved channel, and that is where the benefit flattens and DIBL starts to climb.
+- **The hand rule was close.** Brews' formula gives 0.19 µm as the shortest well-behaved channel (the plan rounded it to 0.18), and that is close to where the benefit flattens and DIBL starts to climb.
 - **Be careful with "Vth fell by 233 mV".** The brief fixes the threshold current at 10⁻⁷ A/µm for every length, but a shorter device carries more current at the same gate voltage. With the current scaled by W/L the fall is 135 mV. So about 98 mV comes from the definition, not from short-channel physics. Use the brief's rule in section 5 and mention this beside it.
 
 ## Step 21. Hot device, runs S7 (figure 18)
@@ -238,3 +238,11 @@ At 1 µm the drain cannot reach the hill at all. At 0.10 µm it pulls it down.
 - **On, heat also hurts:** drive falls 20%, because carriers scatter more.
 - **The two effects cancel at VG = 0.72 V** with VD = 1 V. A circuit biased there barely notices temperature.
 - **The plan's guess was low:** it said 75 and 81 mV/dec. It started from the ideal swing of 69 instead of the simulated 71, and the swing also grew slightly faster than temperature.
+
+## Step 22. Report and print-size figures
+
+**What:** wrote the report. Every result in it is computed by code from the raw ATLAS files. The hand-analysis section is left open for the team.
+
+- **Figures redrawn at A4 size.** They were made for a screen, so their text would have shrunk to about 5 pt on paper.
+- **Figure 09 now has two panels,** each comparing ATLAS with the equation at its own threshold. Before, one line was compared with two curves that have different thresholds.
+- **Two corrections found while rechecking:** the easiest leakage path is 14 nm deep, not 10 (step 12), and Brews' rule gives 0.19 µm, not 0.18 (step 20).

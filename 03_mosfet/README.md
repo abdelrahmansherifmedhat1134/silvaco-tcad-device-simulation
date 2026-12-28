@@ -43,7 +43,7 @@ Seen as a surface, the long device's hill does not move at all when the drain tu
 
 ## How short can this design go?
 
-At equal leakage, drive current peaks between 0.13 and 0.18 µm. Below that, shrinking makes the transistor worse. A hand scaling rule had put the limit at 0.18 µm before any simulation.
+At equal leakage, drive current peaks between 0.13 and 0.18 µm. Below that, shrinking makes the transistor worse. A hand scaling rule (Brews) gives a similar limit, 0.19 µm.
 
 ![Threshold, DIBL and drive current against gate length](04_figures/17_rolloff.png)
 

@@ -19,7 +19,7 @@
 - [x] A0 runs to the end. The first drain step needed smaller steps; fixed in the decks (step log, step 2)
 - [x] A0 run-time output lists CVT, SRH and Fermi statistics, 300 K, permittivity 11.7
 - [x] Is field-dependent mobility (velocity saturation) on? Yes
-- [ ] Send to the hand-analysis team: ni 1.45e10, Eg 1.08 eV, Nc 2.8e19, Nv 1.04e19, affinity 4.17 eV, permittivity 11.7
+- [ ] Send to the hand-analysis team (parameter sheet written): ni 1.45e10, Eg 1.08 eV, Nc 2.8e19, Nv 1.04e19, affinity 4.17 eV, permittivity 11.7
 - [x] Figure 01 shows the correct structure
 - [x] analyze.py passes A0
 - [x] Gate 1 batch done, mesh check passes at L = 1.00 and 0.10 um
@@ -40,8 +40,9 @@
 - [x] Batch done, including S4_R4, with no convergence problems
 
 ## Gate 5: optional
-- [ ] RUN_3_optional.bat (S4_R5, S2, S5, S6, S7)
+- [x] RUN_3_optional.bat (S4_R5, S2, S5, S6, S7), 9 of 9 finished
 
 ## Problems and fixes
 | Date | Run | Problem | Fix |
 | --- | --- | --- | --- |
+| 2026-12-28 | S2_LF | Gate and substrate capacitance differ above 0.45 V | Kept, drawn as open points, used for the trend only |

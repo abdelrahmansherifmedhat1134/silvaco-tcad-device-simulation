@@ -37,6 +37,32 @@ With 1 V on the drain, the barrier drops 83 meV at the surface but 146 meV at 20
 
 ![Barrier lowering at two depths](04_figures/12_dibl_barrier.png)
 
+Seen as a surface, the long device's hill does not move at all when the drain turns on. The short one's is pulled down.
+
+![Conduction band surface at two gate lengths and two drain voltages](04_figures/16_barrier_landscape.png)
+
+## How short can this design go?
+
+At equal leakage, drive current peaks between 0.13 and 0.18 µm. Below that, shrinking makes the transistor worse. A hand scaling rule had put the limit at 0.18 µm before any simulation.
+
+![Threshold, DIBL and drive current against gate length](04_figures/17_rolloff.png)
+
+## A prediction that held
+
+The double gate leaked only because its threshold was too low. We predicted what a different gate metal (4.75 eV) would do, wrote it down, then ran it.
+
+| | Predicted | ATLAS |
+| --- | --- | --- |
+| V<sub>th</sub> | 0.332 V | 0.332 V |
+| I<sub>OFF</sub> | 1.9 × 10⁻¹² A/µm | 1.85 × 10⁻¹² A/µm |
+| I<sub>ON</sub> | about 940 µA/µm | 939 µA/µm |
+
+## Hot device
+
+From 300 to 358 K, leakage rises 52 times and drive falls 20%. At V<sub>G</sub> = 0.72 V the two effects cancel.
+
+![Transfer curves at three temperatures](04_figures/18_temperature.png)
+
 ## Reverse-engineering the device
 
 Treating the simulated 1 µm transistor as an unknown chip, its terminal curves alone give an oxide thickness of 5.4 nm (true 5) and a body doping of 1.0 × 10¹⁷ cm⁻³ (true 1.0 × 10¹⁷). Part of the doping match is luck: the thickness error offsets another one, so the method is good to about 20%.

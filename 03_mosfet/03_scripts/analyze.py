@@ -80,6 +80,10 @@ if __name__ == '__main__':
     if len(fix) == 5:
         print('\nRESCUE AT EQUAL LEAKAGE (1e-10 A/um at VD=1, then a 1 V gate swing)')
         for r in fix: print(f"  {r:9s} Ion {matched_ion(r)*1e6:6.0f} uA/um, {matched_ion(r)/matched_ion('E1_L010'):.1f} times the original")
+    sizes = [(r, l) for r, l in (('C1_L100', 1.), ('S6_L050', .5), ('E1_L025', .25), ('S6_L018', .18), ('S6_L013', .13), ('E1_L010', .1)) if has_dev(r)]
+    if len(sizes) == 6:
+        print('\nROLL-OFF (Vth at VD=0.05 with the current criterion scaled by W/L, and Ion at equal leakage)')
+        for r, l in sizes: print(f"  L={l:<5g} Vth {vth_cc(*idvg(r + '_VD005'), ICC / l):.4f} V, Ion {matched_ion(r)*1e6:4.0f} uA/um")
     if has_dev('E1_L010'):
         d = device('E1_L010'); m = min(x for x in (d['Vth_low'], d['Vth_high']) if x == x) if d['Vth_low'] == d['Vth_low'] else float('nan')
         if d['Vth_high'] == d['Vth_high']:

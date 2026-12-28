@@ -12,7 +12,7 @@ made, skipped = [], []
 def fig(name, *need):
     def deco(fn):
         if not A.have(*need): skipped.append(name); return
-        f = fn(); f.savefig(os.path.join(OUT, name + '.png')); plt.close(f); made.append(name)
+        f = fn(); f.savefig(os.path.join(OUT, name + '.png'), dpi=160 if name.startswith('16') else 300); plt.close(f); made.append(name)
     return deco
 S = lambda n: Structure(A.P(n))
 VD = (('VD005', '0.05 V', '-'), ('VD100', '1 V', '--'))
@@ -90,7 +90,12 @@ def _():
 def _():
     f, a = plt.subplots(figsize=(7, 4.6)); v, c = read_dat(A.P('D1_cgg.dat')); a.plot(v, abs(c) * 1e15, color=C[0], label='MOSFET, 1 MHz')
     for r, l, k in (('S2_HF', 'MOS capacitor, 1 MHz', C[1]), ('S2_LF', 'MOS capacitor, 0.01 Hz', C[2])):
-        if A.have(r + '_cgg.dat'): v, c = read_dat(A.P(r + '_cgg.dat')); a.plot(v, abs(c) * 1e15, '--', color=k, label=l)
+        if A.have(r + '_cgg.dat'):
+            v, c = read_dat(A.P(r + '_cgg.dat')); c = abs(c) * 1e15
+            # Above 0.45 V the 0.01 Hz solution breaks charge balance (gate and substrate capacitance differ), so show points, not a line.
+            ok = v < .46 if r == 'S2_LF' else v < 9
+            a.plot(v[ok], c[ok], '--', color=k, label=l)
+            if not ok.all(): a.plot(v[~ok], c[~ok], 'o', ms=4, mfc='none', color=k, label='0.01 Hz, noisy solution')
     a.axhline(6.906, color='k', ls=':', label='$C_{ox}WL$ = 6.91 fF/µm'); a.set(xlabel='$V_G$ (V)', ylabel='$C_{gg}$ (fF/µm)', ylim=(0, 9.2))
     for x0, x1, c, t in ((-2, -.63, AC[1], 'Accumulation'), (-.63, .46, AC[0], 'Depletion'), (.46, 1.5, AC[2], 'Inversion')): a.axvspan(x0, x1, color=c, alpha=.08, lw=0); a.text((x0 + x1) / 2, 7.25, t, ha='center')
     a.legend(loc='upper center', ncol=2, fontsize=9); return f
@@ -133,19 +138,27 @@ def _():
 def _():
     f = plt.figure(figsize=(12, 9))
     for k, (n, t) in enumerate((('S5_L100_VD005', 'L = 1.00 µm, $V_D$ = 0.05 V'), ('S5_L100_VD100', 'L = 1.00 µm, $V_D$ = 1 V'), ('E2_VD005', 'L = 0.10 µm, $V_D$ = 0.05 V'), ('E2_VD100', 'L = 0.10 µm, $V_D$ = 1 V')), 1):
-        s = S(n + '.str'); m = s.y <= .1; a = f.add_subplot(2, 2, k, projection='3d'); a.plot_trisurf(s.x[m], s.y[m] * 1e3, s.get('Ec')[m], cmap='viridis', linewidth=0); a.set(xlabel='x (µm)', ylabel='Depth (nm)', zlabel='$E_C$ (eV)', title=t); a.view_init(28, -60)
+        s = S(n + '.str'); m = s.y <= .1; a = f.add_subplot(2, 2, k, projection='3d'); a.plot_trisurf(s.x[m], s.y[m] * 1e3, s.get('Ec')[m], cmap='viridis', linewidth=0, vmin=-1.1, vmax=1); a.set(xlabel='x (µm)', ylabel='Depth (nm)', title=t, zlim=(-1.1, 1)); a.set_zlabel('$E_C$ (eV)', labelpad=8); a.view_init(28, -60)
     return f
 RO = [('C1_L100', 1.), ('S6_L050', .5), ('E1_L025', .25), ('S6_L018', .18), ('S6_L013', .13), ('E1_L010', .1)]
 @fig('17_rolloff', *lg(RO))
 def _():
-    d = [A.device(r) for r, _l in RO]; L = [l for _r, l in RO]; f, ax = plt.subplots(1, 2, figsize=(12, 4.6))
-    ax[0].semilogx(L, [x['Vth_low'] for x in d], 'o-', color=C[0], label='$V_D$ = 0.05 V'); ax[0].semilogx(L, [x['Vth_high'] for x in d], 's--', color=C[1], label='$V_D$ = 1 V'); ax[1].semilogx(L, [x['DIBL'] for x in d], 'o-', color=C[2])
-    for a in ax: a.axvline(.18, color='k', ls=':', label='Predicted limit, 0.18 µm'); a.set_xlabel('L (µm)'); a.legend()
-    ax[0].set_ylabel('$V_{th}$ (V)'); ax[1].set_ylabel('DIBL (mV/V)'); return f
+    d = [A.device(r) for r, _l in RO]; L = np.array([l for _r, l in RO]); f, ax = plt.subplots(1, 3, figsize=(15, 4.6))
+    sc = [A.vth_cc(*A.idvg(r + '_VD005'), 1e-7 / l) for r, l in RO]
+    ax[0].plot(L, [x['Vth_low'] for x in d], 'o-', color=C[0], label='$V_D$ = 0.05 V, at $10^{-7}$ A/µm'); ax[0].plot(L, [x['Vth_high'] for x in d], 's-', color=C[1], label='$V_D$ = 1 V, at $10^{-7}$ A/µm')
+    ax[0].plot(L, sc, 'o--', mfc='none', color=C[0], label='$V_D$ = 0.05 V, at $10^{-7}$ × W/L')
+    ax[1].plot(L, [x['DIBL'] for x in d], 'o-', color=C[2]); ax[1].axhline(100, color='k', ls=':', label='100 mV/V'); ax[1].axvline(.18, color='#777', ls='--', lw=1, label='Predicted limit (Brews), 0.18 µm'); ax[1].legend(fontsize=9); ax[1].set_ylim(0, 200)
+    ax[2].plot(L, [A.matched_ion(r) * 1e6 for r, _l in RO], 'o-', color=C[3]); ax[2].set_ylim(0, 240)
+    for a, t in zip(ax, ('Threshold falls', 'Drain control rises', 'On-current at equal leakage peaks')):
+        a.set_xscale('log'); a.set_xticks(L, [f'{l:g}' for l in L]); a.minorticks_off(); a.set(xlabel='L (µm)', title=t)
+    ax[0].set(ylabel='$V_{th}$ (V)', ylim=(0, .5)); ax[0].legend(loc='lower right', fontsize=9); ax[1].set_ylabel('DIBL (mV/V)'); ax[2].set_ylabel('$I_{ON}$ (µA/µm)'); return f
 T = [('C1_L100', '300 K'), ('S7_T330', '330 K'), ('S7_T358', '358 K')]
 @fig('18_temperature', *lg(T))
 def _():
     f, ax = plt.subplots(1, 2, figsize=(12, 4.6))
-    for (r, l), c in zip(T, C): v, i = A.idvg(r + '_VD005'); ax[0].semilogy(v, i, color=c, label=f'{l}, SS = {A.swing(v, i):.1f} mV/dec'); ax[1].plot(v, i * 1e6, color=c, label=l)
+    for (r, l), c in zip(T, C):
+        v, i = A.idvg(r + '_VD100'); ss = A.swing(*A.idvg(r + '_VD005')); ax[0].semilogy(v, i, color=c, label=f'{l}, SS = {ss:.1f} mV/dec'); ax[1].plot(v, i * 1e6, color=c, label=l)
+    (v, a3), (v2, a4) = A.idvg('C1_L100_VD100'), A.idvg('S7_T358_VD100'); g = np.linspace(.5, 1, 501); z = g[np.argmin(abs(np.interp(g, v, a3) - np.interp(g, v2, a4)))]
+    ax[1].plot(z, np.interp(z, v, a3) * 1e6, 'ko', ms=8, mfc='none', label=f'Curves cross at {z:.2f} V'); ax[0].set_ylim(1e-14, 1e-3); [a.set_title('$V_D$ = 1 V') for a in ax]
     ax[0].set(xlabel='$V_G$ (V)', ylabel='$I_D$ (A/µm)'); ax[1].set(xlabel='$V_G$ (V)', ylabel='$I_D$ (µA/µm)'); [a.legend() for a in ax]; return f
 print(f'{len(made)} figures written:', ', '.join(made)); print('Skipped, data missing:', ', '.join(skipped) or 'none')

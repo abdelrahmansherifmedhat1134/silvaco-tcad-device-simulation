@@ -174,3 +174,67 @@ If the double gate only needs a different metal, changing the work function from
 
 - **The last 6%:** the equation assumes the full oxide capacitance. The C-V curve gives 95% of it in inversion, which matches.
 - **Real channel mobility:** comparing the two runs gives 458 cm²/V·s at VG = 0.8 V, falling to 381 at 1.5 V as the gate pulls electrons harder against the oxide.
+
+# Run 3: optional studies
+
+All nine runs finished, and every check passes. The word "cannot" in the output files is one harmless warning per device, about guessing the first drain step.
+
+## Step 17. The prediction from step 14, run S4_R5
+
+| Quantity | Predicted | ATLAS |
+| --- | --- | --- |
+| Vth at VD = 0.05 V | 0.332 V | 0.332 V |
+| IOFF | 1.9 × 10⁻¹² A/µm | 1.85 × 10⁻¹² A/µm |
+| ION | about 940 µA/µm | 939 µA/µm |
+| DIBL | 28 mV/V | 28.1 mV/V |
+
+**What it means:** changing the gate metal slides the curve and leaves its shape alone. This supports the equal-leakage comparison in step 13, which slides curves in the same way. The double gate with this metal is the best finished design here: DIBL 28, SS 64 and leakage 20,000 times below the original.
+
+## Step 18. Why the transistor's C-V recovers and a capacitor's does not, runs S2 (figure 10)
+
+**Idea:** remove the source and drain, and measure the same gate stack at 1 MHz and at 0.01 Hz.
+
+- **At 1 MHz the capacitor stays low,** at 0.96 fF/µm. Electrons can only be created slowly by generation, so they cannot follow. Theory (oxide in series with the maximum depletion layer) gives 0.88.
+- **The transistor recovers to 6.55 fF/µm at the same 1 MHz,** because the source and drain supply electrons at once. This answers the question in brief section 4.
+- **At 0.01 Hz the capacitor recovers too,** because generation now has time.
+
+**Limit:** above 0.45 V the 0.01 Hz points are noisy. In a two-terminal device the gate and substrate capacitances must be equal and opposite. They agree up to 0.4 V, but at 1.5 V they are 5.91 and 3.27. So the points show that the capacitance returns, not its exact value. They are drawn as open circles for that reason.
+
+## Step 19. Barrier landscape, run S5 (figure 16)
+
+The conduction band as a surface, at VG = −0.05 V. All four panels share one height scale.
+
+| Drop when VD goes from 0.05 to 1 V | L = 1.00 µm | L = 0.10 µm |
+| --- | --- | --- |
+| 2 nm deep | under 0.001 meV | 83 meV |
+| 20 nm deep | under 0.001 meV | 146 meV |
+
+At 1 µm the drain cannot reach the hill at all. At 0.10 µm it pulls it down.
+
+## Step 20. How short can this design go? Runs S6 (figure 17)
+
+| L (µm) | Vth (V) | Vth, scaled criterion (V) | DIBL (mV/V) | SS (mV/dec) | IOFF (A/µm) | ION at equal leakage (µA/µm) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1.00 | 0.457 | 0.457 | 10 | 71 | 6.5 × 10⁻¹⁴ | 62 |
+| 0.50 | 0.425 | 0.449 | 11 | 71 | 1.8 × 10⁻¹³ | 112 |
+| 0.25 | 0.380 | 0.428 | 27 | 73 | 1.4 × 10⁻¹² | 180 |
+| 0.18 | 0.343 | 0.405 | 51 | 76 | 1.3 × 10⁻¹¹ | 205 |
+| 0.13 | 0.288 | 0.367 | 97 | 82 | 5.6 × 10⁻¹⁰ | 206 |
+| 0.10 | 0.224 | 0.322 | 184 | 95 | 3.8 × 10⁻⁸ | 128 |
+
+- **Shrinking stops paying between 0.13 and 0.18 µm.** At equal leakage the drive current peaks there, then falls 38% at 0.10 µm.
+- **The hand rule was close.** Brews' formula predicted 0.18 µm as the shortest well-behaved channel, and that is where the benefit flattens and DIBL starts to climb.
+- **Be careful with "Vth fell by 233 mV".** The brief fixes the threshold current at 10⁻⁷ A/µm for every length, but a shorter device carries more current at the same gate voltage. With the current scaled by W/L the fall is 135 mV. So about 98 mV comes from the definition, not from short-channel physics. Use the brief's rule in section 5 and mention this beside it.
+
+## Step 21. Hot device, runs S7 (figure 18)
+
+| T (K) | Vth (V) | SS (mV/dec) | IOFF (A/µm) | ION (µA/µm) |
+| --- | --- | --- | --- | --- |
+| 300 | 0.457 | 71.1 | 6.5 × 10⁻¹⁴ | 107 |
+| 330 | 0.432 | 78.9 | 5.9 × 10⁻¹³ | 96 |
+| 358 | 0.408 | 86.6 | 3.4 × 10⁻¹² | 86 |
+
+- **Off, heat hurts:** from 300 to 358 K leakage rises 52 times, because Vth falls and the swing gets worse.
+- **On, heat also hurts:** drive falls 20%, because carriers scatter more.
+- **The two effects cancel at VG = 0.72 V** with VD = 1 V. A circuit biased there barely notices temperature.
+- **The plan's guess was low:** it said 75 and 81 mV/dec. It started from the ideal swing of 69 instead of the simulated 71, and the swing also grew slightly faster than temperature.

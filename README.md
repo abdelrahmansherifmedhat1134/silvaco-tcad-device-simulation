@@ -9,7 +9,7 @@ Three silicon devices simulated in Silvaco ATLAS, each checked against hand anal
 | Project | Status | Headline result |
 | --- | --- | --- |
 | [**1. PN junction**](01_pn_junction) | Complete | Peak field within 6% of theory at every bias; breakdown at −56.3 V |
-| [**2. Solar cell**](02_solar_cell) | Complete, two reruns pending | Analytical model predicts J<sub>sc</sub> within 0.1% of ATLAS |
+| [**2. Solar cell**](02_solar_cell) | Complete | Analytical model predicts J<sub>sc</sub> within 0.1% of ATLAS |
 | [**3. MOSFET**](03_mosfet) | In progress | A failing 0.10 µm transistor, redesigned to drive 4 times more current at equal leakage |
 
 ## Highlights
@@ -32,7 +32,7 @@ Light splits the quasi-Fermi levels. At open circuit the split equals the cell's
 
 Finishing a project is not the same as being done with it. Before publishing, the solar cell was reread from the raw files up, and five things did not hold. Each one was fixed in its own commit instead of being quietly left alone.
 
-The biggest: the reported 13.09% efficiency had surface reflection switched off. A bare silicon surface gives about 8.4%. **[Read the full review](02_solar_cell/REVIEW.md)**
+The biggest: the reported 13.09% efficiency had surface reflection switched off. A bare silicon surface gives 8.33%. **[Read the full review](02_solar_cell/REVIEW.md)**
 
 ## Repository layout
 

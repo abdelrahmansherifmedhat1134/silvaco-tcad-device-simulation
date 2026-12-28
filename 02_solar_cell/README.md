@@ -21,7 +21,7 @@ An n⁺/p silicon cell under the AM1.5G spectrum, kept simple enough to solve by
 | Fill factor (%) | 81.5 | 81.2 | 0.5% |
 | Efficiency (%) | 13.15 | 13.09 | 0.5% |
 
-> **What this efficiency means.** The baseline and sweep decks have surface reflection switched off, so 13.09% describes a cell with a perfect anti-reflection coating. With bare-silicon reflection the analytical model gives **8.4%**, and integrating the simulated QE gives J<sub>sc</sub> = 19.3 mA/cm² against the model's 19.2. A direct ATLAS run is prepared in `run3_with_reflection.in`.
+> **What this efficiency means.** The baseline and sweep decks have surface reflection switched off, so 13.09% describes a cell with a perfect anti-reflection coating. With bare-silicon reflection ATLAS gives **8.33%**, against 8.37% from the analytical model, with J<sub>sc</sub> = 19.23 mA/cm² against 19.22.
 
 ![J–V and P–V](figures/jv_pv.png)
 
@@ -45,14 +45,14 @@ An n⁺/p silicon cell under the AM1.5G spectrum, kept simple enough to solve by
 
 The numbers on this page are the corrected ones. [REVIEW.md](REVIEW.md) lists what was wrong in the first version, how it was found and what changed.
 
-## Pending reruns
+## Cairo, summer against winter
 
-| Run | Why |
-| --- | --- |
-| `run3_with_reflection.in` | Direct efficiency for a bare-silicon surface |
-| `run8_cairo_summer.in` | The first run used 1.07 suns; the air-mass formula gives 1.12. No Cairo summer result is quoted until this is rerun |
+| | Light (suns) | Cell temperature | V<sub>oc</sub> (V) | Maximum power (mW/cm²) |
+| --- | --- | --- | --- | --- |
+| Winter | 0.96 | 300 K | 0.545 | **12.54** |
+| Summer | 1.12 | 330 K | 0.481 | **12.36** |
 
-Run both by double-clicking `decks/runs/RUN_SOLAR_missing.bat`. `scripts/check_reruns.py` compares them with predictions written beforehand in [REVIEW.md](REVIEW.md).
+Summer gives 17% more light but 1.4% less power, because heat lowers the voltage. Both runs have reflection off.
 
 ## Files
 

@@ -36,6 +36,22 @@ The original version is still in the commit history, and each fix below is a sep
 
 **Fixed:** the diagrams are redrawn directly from the structure files, and the junction now sits at 0.30 µm. All figures can be rebuilt from `data/`.
 
+## Predictions for the two reruns
+
+Written down on 28 December 2026, before either run.
+
+| Quantity | Bare silicon, `run3_with_reflection` | Cairo summer, `run8_cairo_summer` |
+| --- | --- | --- |
+| J<sub>sc</sub> (mA/cm²) | 19.1 to 19.3 | 33.0 |
+| V<sub>oc</sub> (V) | 0.535 | 0.481 |
+| Maximum power (mW/cm²) | 8.2 to 8.4 | 12.36 |
+
+- **Method:** light only shifts the J–V curve down, so each curve is an existing one moved by its new photocurrent. For bare silicon the photocurrent comes from the simulated external quantum efficiency. For summer it comes from the earlier 1.07-sun run at the same temperature.
+- **Test of the method:** it reproduces the maximum power of the existing winter run to within 0.02%.
+- **What to look for:** summer has 17% more light than winter, yet the hot cell should still give about 1.4% less power (winter: 12.54 mW/cm²).
+
+Run both with `decks/runs/RUN_SOLAR_missing.bat`, then check them with `scripts/check_reruns.py`.
+
 ## Where this leaves the project
 
 | | First version | After review |

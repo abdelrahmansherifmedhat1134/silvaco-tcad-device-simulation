@@ -15,7 +15,7 @@ Three silicon devices simulated in Silvaco ATLAS, each checked against hand anal
 ## Highlights
 
 ### An independent model that matches the simulator
-The dotted line is a analytical model built only from the device's design values, the solar spectrum and silicon's optical data. It uses no simulation result, and it lands on the ATLAS curve.
+The dotted line is an analytical model built only from the device's design values, the solar spectrum and silicon's optical data. It uses no simulation result, and it lands on the ATLAS curve.
 
 <p align="center"><img src="02_solar_cell/figures/quantum_efficiency.png" width="720" alt="Quantum efficiency from ATLAS and from the analytical model"></p>
 

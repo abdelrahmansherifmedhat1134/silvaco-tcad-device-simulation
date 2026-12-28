@@ -52,6 +52,8 @@ The numbers on this page are the corrected ones. [REVIEW.md](REVIEW.md) lists wh
 | `run3_with_reflection.in` | Direct efficiency for a bare-silicon surface |
 | `run8_cairo_summer.in` | The first run used 1.07 suns; the air-mass formula gives 1.12. No Cairo summer result is quoted until this is rerun |
 
+Run both by double-clicking `decks/runs/RUN_SOLAR_missing.bat`. `scripts/check_reruns.py` compares them with predictions written beforehand in [REVIEW.md](REVIEW.md).
+
 ## Files
 
 - `decks/`: `main_baseline.in`, `run4_5_qe.in` and `runs/` with one deck per sweep case. Run each deck from its own folder so it finds the optical files.

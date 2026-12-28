@@ -32,15 +32,15 @@
 - [x] E1 done, L010 mesh check passes
 - [x] No "already above 1e-7" warning; the -0.5 V start is low enough
 - [x] Barrier gate voltage: VG = -0.05 V. 0.3 V is above threshold at L = 0.10 um (Vth 0.224 V at VD = 0.05 V, 0.049 V at VD = 1 V)
-- [ ] _batch_gate3_barrier done
+- [x] E2 done
 
 **All required work is complete here. Do not start Gate 4 before this line.**
 
 ## Gate 4: core standouts (S4, S3, S1)
-- [ ] Batch done. If S4_R4 fails to converge, run the others singly and return to it
+- [x] Batch done, including S4_R4, with no convergence problems
 
 ## Gate 5: optional
-- [ ] _batch_gate5_optional and _batch_gate5_barrier
+- [ ] RUN_3_optional.bat (S4_R5, S2, S5, S6, S7)
 
 ## Problems and fixes
 | Date | Run | Problem | Fix |

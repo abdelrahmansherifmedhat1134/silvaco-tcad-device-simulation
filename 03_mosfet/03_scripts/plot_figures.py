@@ -105,20 +105,23 @@ lg = lambda I: [f'{r}_{t}.log' for r, _l in I for t in ('VD005', 'VD100')]
 def _(): return overlay(E1)
 @fig('12_dibl_barrier', 'E2_VD005.str', 'E2_VD100.str')
 def _():
-    f, a = plt.subplots(figsize=(7, 4.6))
-    for t, l, c in (('VD005', '0.05 V', C[0]), ('VD100', '1 V', C[1])):
-        x, v, _y = S(f'E2_{t}.str').hcut(.002, 'Ec'); m = (x >= .2) & (x <= .3); a.plot(x, v, color=c, label=f'$V_D$ = {l}, barrier top {v[m].max():.3f} eV')
-    [a.axvline(v, color='k', ls=':', lw=.9) for v in (.2, .3)]; a.set(xlabel='x (µm)', ylabel='$E_C$ 2 nm below oxide (eV)'); a.legend(); return f
+    f, ax = plt.subplots(1, 2, figsize=(12, 4.6), sharey=True)
+    for a, y, t in ((ax[0], .002, 'At the surface (2 nm deep)'), (ax[1], .02, 'Below the surface (20 nm deep)')):
+        top = []
+        for n, l, c in (('VD005', '0.05 V', C[0]), ('VD100', '1 V', C[1])):
+            x, v, _y = S(f'E2_{n}.str').hcut(y, 'Ec'); m = (x >= .2) & (x <= .3); top.append(v[m].max()); a.plot(x, v, color=c, label=f'$V_D$ = {l}, peak {top[-1]:.2f} eV')
+        [a.axvline(v, color='k', ls=':', lw=.9) for v in (.2, .3)]; a.set(xlabel='x (µm)', title=f'{t}: drops {1e3 * (top[0] - top[1]):.0f} meV'); a.legend(loc='lower left', fontsize=9)
+    ax[0].set_ylabel('$E_C$ (eV)'); return f
 R = [('E1_L010', 'R0: original'), ('S4_R1', 'R1: 2 nm oxide'), ('S4_R2', 'R2: 5×10$^{17}$ body'), ('S4_R3', 'R3: both'), ('S4_R4', 'R4: double gate')]
 @fig('13_rescue_idvg', *lg(R))
 def _(): return overlay(R)
 @fig('14_rescue_ion_ioff', *lg(R))
 def _():
-    f, ax = plt.subplots(1, 2, figsize=(12, 4.6))
-    for k, ((r, l), c) in enumerate(zip(R, C)):
-        d = A.device(r); ax[0].bar(k, d['DIBL'], color=c); ax[0].text(k, d['DIBL'], f"{d['DIBL']:.0f}", ha='center', va='bottom'); w = 2 if r == 'S4_R4' else 1
-        ax[1].semilogx(d['Ioff'] / w, d['Ion'] / w * 1e6, 'o', ms=10, color=c, label=l + (' (per gate)' if w == 2 else ''))
-    ax[0].axhline(100, color='k', ls=':'); ax[0].set_xticks(range(5), [l.split(':')[0] for _r, l in R]); ax[0].set_ylabel('DIBL (mV/V)'); ax[1].set(xlabel='$I_{OFF}$ (A/µm), lower is better', ylabel='$I_{ON}$ (µA/µm), higher is better'); ax[1].legend(fontsize=9); return f
+    f, ax = plt.subplots(1, 3, figsize=(14, 4.6)); n = ['Original', '2 nm\noxide', '5×10$^{17}$\nbody', 'Both', 'Double\ngate']; D = [A.device(r) for r, _l in R]; M = [A.matched_ion(r) * 1e6 for r, _l in R]
+    for a, y, t, fm in ((ax[0], [d['DIBL'] for d in D], 'DIBL (mV/V), lower is better', '{:.0f}'), (ax[1], [d['Ioff'] for d in D], '$I_{OFF}$ (A/µm) at $V_G$ = 0, lower is better', '{:.0e}'), (ax[2], M, '$I_{ON}$ (µA/µm) at equal leakage, higher is better', '{:.0f}')):
+        a.bar(range(5), y, color=C); a.set_xticks(range(5), n, fontsize=9); a.set_title(t, fontsize=11); a.grid(False, axis='x')
+        for k, v in enumerate(y): a.text(k, v, fm.format(v), ha='center', va='bottom', fontsize=9)
+    ax[1].set_yscale('log'); ax[1].set_ylim(1e-14, 1e-6); ax[0].set_ylim(0, 210); ax[2].set_ylim(0, 610); return f
 @fig('15_reverse_engineering', 'D1_cgg.dat', 'C1_L100_VD005.log', 'S3_VBm050.log', 'S3_VBm100.log', 'S3_VBm200.log')
 def _():
     r = A.reverse_engineer(); f, ax = plt.subplots(1, 2, figsize=(12, 4.6))

@@ -17,6 +17,7 @@ gate,run,brief_section,L_um,purpose,approx_nodes,outputs
 4,S4_R4,beyond,0.1,"Rescue: Double gate, 20 nm film",3328,S4_R4_VD005.log S4_R4_VD100.log
 4,S3,beyond,1.0,"Body bias -0.5, -1, -2 V",9577,S3_VBm050.log S3_VBm100.log S3_VBm200.log
 4,S1,beyond,1.0,Constant mobility 300,9577,S1_VD005.log
+5,S4_R5,optional,0.1,"Rescue: double gate with a retuned gate metal, 4.75 eV",3328,S4_R5_VD005.log S4_R5_VD100.log
 5,S2_HF,optional,1.0,"MOS capacitor, 1 MHz",9577,S2_HF.log S2_HF_cgg.dat
 5,S2_LF,optional,1.0,"MOS capacitor, 0.01 Hz",9577,S2_LF.log S2_LF_cgg.dat
 5,S5_L100,optional,1.0,"Barrier landscape, L=1.0 (E2 gives L=0.10)",9577,S5_L100_VD005.str S5_L100_VD100.str

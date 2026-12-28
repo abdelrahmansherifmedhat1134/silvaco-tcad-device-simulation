@@ -10,7 +10,7 @@ Three silicon devices simulated in Silvaco ATLAS, each checked against hand anal
 | --- | --- | --- |
 | [**1. PN junction**](01_pn_junction) | Complete | Peak field within 6% of theory at every bias; breakdown at −56.3 V |
 | [**2. Solar cell**](02_solar_cell) | Complete, two reruns pending | Analytical model predicts J<sub>sc</sub> within 0.1% of ATLAS |
-| [**3. MOSFET**](03_mosfet) | In progress | Shrinking to 0.10 µm raises off-current almost 600,000 times; repair runs are next |
+| [**3. MOSFET**](03_mosfet) | In progress | A failing 0.10 µm transistor, redesigned to drive 4 times more current at equal leakage |
 
 ## Highlights
 
@@ -39,7 +39,7 @@ The biggest: the reported 13.09% efficiency had surface reflection switched off.
 ```text
 01_pn_junction/   ATLAS deck, bias data, figures
 02_solar_cell/    baseline, QE and 21 sweep decks, data, analytical model, figures, review
-03_mosfet/        26 generated decks, automatic checks, plotting, run plan
+03_mosfet/        27 generated decks, automatic checks, plotting, run plan
 common/           shared plot style and banner
 ```
 

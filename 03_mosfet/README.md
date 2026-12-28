@@ -4,7 +4,9 @@
 
 **The question:** what happens when a transistor shrinks from 1 µm to 0.10 µm, and how do you fix it?
 
-**So far:** all long-channel and short-channel curves are done. At 0.10 µm the drain takes over part of the gate's job and off-current rises almost 600,000 times. The repair runs are next.
+**Answer so far:** at 0.10 µm the drain takes over part of the gate's job and off-current rises almost 600,000 times. Two redesigns fix it, and at equal leakage they drive about **four times** the current of the original.
+
+![Rescue results](04_figures/14_rescue_ion_ioff.png)
 
 | L (µm) | V<sub>th</sub> at V<sub>D</sub> = 0.05 V | V<sub>th</sub> at V<sub>D</sub> = 1 V | DIBL (mV/V) | SS (mV/dec) | I<sub>OFF</sub> (A/µm) |
 | --- | --- | --- | --- | --- | --- |
@@ -29,6 +31,18 @@ Refining the mesh moves V<sub>th</sub> by 0.1 mV at 1 µm and 1.7 mV at 0.10 µm
 | Gate lengths | 1.00, 0.25 and 0.10 µm |
 | Models | Drift-diffusion, CVT mobility, SRH, Fermi statistics |
 
+## Inside the failure
+
+With 1 V on the drain, the barrier drops 83 meV at the surface but 146 meV at 20 nm depth. The leak runs underneath, where the gate's grip is weakest, which is why a second gate below the channel helps so much.
+
+![Barrier lowering at two depths](04_figures/12_dibl_barrier.png)
+
+## Reverse-engineering the device
+
+Treating the simulated 1 µm transistor as an unknown chip, its terminal curves alone give an oxide thickness of 5.4 nm (true 5) and a body doping of 1.0 × 10¹⁷ cm⁻³ (true 1.0 × 10¹⁷). Part of the doping match is luck: the thickness error offsets another one, so the method is good to about 20%.
+
+![Reverse engineering](04_figures/15_reverse_engineering.png)
+
 ## Plan
 
 1. **Foundation:** structure, mesh and a smoke test
@@ -45,7 +59,7 @@ One script writes every deck, so no input file is edited by hand.
 
 ```bash
 cd 03_scripts
-python make_decks.py      # writes 26 decks into 02_sim
+python make_decks.py      # writes 27 decks into 02_sim
 python analyze.py         # extracts results and flags anything unexpected
 python plot_figures.py    # draws each figure whose data exists
 ```

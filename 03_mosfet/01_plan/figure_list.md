@@ -12,7 +12,7 @@
 | 4 | 10_cgg | D1, optional S2 |
 | 5 | 11_short_channel_idvg and the table in results.csv | C1_L100, E1 |
 | 5 | 12_dibl_barrier | E2 |
-| Beyond | 13_rescue_idvg, 14_rescue_ion_ioff | E1_L010, S4 |
+| Beyond | 13_rescue_idvg, 14_rescue_ion_ioff (DIBL, leakage, and drive at equal leakage) | E1_L010, S4 |
 | Beyond | 15_reverse_engineering | C1_L100, D1, S3 |
 | Optional | 16_barrier_landscape, 17_rolloff, 18_temperature | S5, S6, S7 |
 

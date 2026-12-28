@@ -3,14 +3,15 @@ cd /d "%~dp0"
 title Optional studies
 set DB=C:\sedatools\exe\deckbuild.exe
 if not exist "%DB%" (echo DeckBuild not found at %DB% & pause & exit /b)
-call :one S2_HF 1 8
-call :one S2_LF 2 8
-call :one S5_L100 3 8
-call :one S6_L050 4 8
-call :one S6_L018 5 8
-call :one S6_L013 6 8
-call :one S7_T330 7 8
-call :one S7_T358 8 8
+call :one S4_R5 1 9
+call :one S2_HF 2 9
+call :one S2_LF 3 9
+call :one S5_L100 4 9
+call :one S6_L050 5 9
+call :one S6_L018 6 9
+call :one S6_L013 7 9
+call :one S7_T330 8 9
+call :one S7_T358 9 9
 echo.
 echo ALL DONE. You can close this window.
 pause

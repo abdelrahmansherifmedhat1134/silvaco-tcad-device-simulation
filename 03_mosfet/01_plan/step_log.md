@@ -110,3 +110,67 @@ Strong inversion starts at a bending of 2φF = 0.81 V. Beyond it the bending alm
 **Barrier plot voltage:** the brief suggests VG = 0.3 V, but that is above threshold at 0.10 µm. `E2` now uses −0.05 V, 0.1 V below the lowest threshold, as the brief allows.
 
 **Runners split:** `RUN_2_barrier_and_core.bat` runs the barrier plot and the core standouts. `RUN_3_optional.bat` holds the optional studies.
+
+## Step 11. Ran the barrier plot and core standouts (28 Dec 2026, 01:43 to 02:26)
+
+All seven decks finished with no convergence problems, the double gate included.
+
+## Step 12. Barrier plot, run E2 (figure 12)
+
+**Idea:** an "off" transistor is a hill that electrons cannot climb. DIBL means the drain pulls that hill down.
+
+| Depth | Hilltop, VD = 0.05 V | Hilltop, VD = 1 V | Drop |
+| --- | --- | --- | --- |
+| 2 nm, at the surface | 0.42 eV | 0.34 eV | 83 meV |
+| 20 nm | 0.48 eV | 0.33 eV | 146 meV |
+
+**Finding:** at VD = 1 V the easiest path is about 10 nm below the surface, not at it. The gate controls the surface best, so the drain wins further down.
+
+**Link to DIBL:** the threshold moved 175 mV. The barrier drop is smaller because the gate only passes on part of its voltage: at 0.10 µm it takes 1.6 to 2.4 mV of gate voltage to move the barrier by 1 meV.
+
+## Step 13. Rescuing the 0.10 µm transistor, run S4 (figures 13 and 14)
+
+| Design | DIBL (mV/V) | SS (mV/dec) | Vth (V) | IOFF (A/µm) | ION at equal leakage (µA/µm) |
+| --- | --- | --- | --- | --- | --- |
+| Original | 184 | 95 | 0.224 | 3.8 × 10⁻⁸ | 128 |
+| 2 nm oxide | 95 | 78 | 0.166 | 1.5 × 10⁻⁸ | 408 |
+| Body 5 × 10¹⁷ | 96 | 88 | 0.591 | 2.0 × 10⁻¹³ | 187 |
+| Both | 41 | 71 | 0.342 | 5.7 × 10⁻¹² | 485 |
+| Double gate | 28 | 64 | 0.082 | 1.4 × 10⁻⁸ | 531 (265 per gate) |
+
+**Why "equal leakage":** a low threshold makes any device look fast, because it is partly on already. Changing the gate metal slides a curve sideways without changing its shape. So each curve is slid until it leaks 10⁻¹⁰ A/µm at VD = 1 V, then read after a 1 V gate swing.
+
+- **Thin oxide** puts the gate closer to the channel. DIBL halves, but the threshold drops too, so it still leaks.
+- **Heavier doping** stops the drain's field from reaching far. It leaks least, but the high threshold and lower mobility cost current.
+- **Both together** fix DIBL and swing, and keep a useful threshold.
+- **Double gate** has the best control, with a swing close to the 60 mV/dec limit. Its threshold is too low because the thin film holds little doping charge. That is a gate-metal problem, not a shape problem.
+
+**What the plan got wrong:** it said neither single change would be enough. Thin oxide alone does pass the DIBL and SS targets. It fails on leakage, which those targets did not cover. The DIBL estimates were again too high for the planar devices, and too low for the double gate (15 to 20 against 28).
+
+**Limits:** 2 nm oxide leaks through the gate in reality, which is not modelled. The mesh was checked on the original device, not on these variants.
+
+## Step 14. Prediction to test, run S4_R5
+
+If the double gate only needs a different metal, changing the work function from 4.50 to 4.75 eV should slide its curve by 0.25 V and nothing else. **Predicted before running:** Vth 0.332 V, IOFF 1.9 × 10⁻¹² A/µm, ION about 940 µA/µm, DIBL still 28 mV/V.
+
+## Step 15. Reverse-engineering the device, run S3 (figure 15)
+
+**Idea:** pretend the 1 µm transistor is an unknown chip and use only its terminals.
+
+| Quantity | From | Recovered | True |
+| --- | --- | --- | --- |
+| Oxide thickness | Capacitance in accumulation | 5.36 nm | 5 nm |
+| Body doping | How Vth moves with body bias | 1.03 × 10¹⁷ | 1.0 × 10¹⁷ cm⁻³ |
+
+- **Why the oxide looks 7% thick:** the hole layer sits slightly below the surface and adds its own thickness.
+- **The doping match is partly luck:** with the true oxide thickness the same data gives 1.18 × 10¹⁷. Two errors offset each other, so claim about 20% accuracy, not 3%.
+- **Body effect:** VB = −1 V raises Vth by 129 mV, against 117 mV by hand.
+
+## Step 16. Why ATLAS and the equation differ, run S1 (figure 09)
+
+**Idea:** give ATLAS the equation's own mobility, 300. If the two then agree, mobility explains the gap.
+
+**Result:** from 0.8 to 1.5 V they agree within 6%, against 12 to 30% before. So mobility is the main cause. The planned target was 5%, narrowly missed at high VG.
+
+- **The last 6%:** the equation assumes the full oxide capacitance. The C-V curve gives 95% of it in inversion, which matches.
+- **Real channel mobility:** comparing the two runs gives 458 cm²/V·s at VG = 0.8 V, falling to 381 at 1.5 V as the gate pulls electrons harder against the oxide.

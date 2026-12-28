@@ -26,6 +26,10 @@ def knee(vd, i): return float(np.interp(0.95 * i[-1], i, vd))
 def device(run):
     vl, il = idvg(run + '_VD005'); vh, ih = idvg(run + '_VD100'); a, b = vth_cc(vl, il), vth_cc(vh, ih)
     return dict(run=run, Vth_low=a, Vth_high=b, DIBL=1000 * (a - b) / .95, SS=swing(vl, il), Ioff=at(vh, ih, 0), Ion=at(vh, ih, 1.5), start_ok=ih[0] < ICC)
+def matched_ion(run, ioff=1e-10, swing_v=1.0):
+    """On-current after a fixed gate swing, starting where the device leaks ioff at VD = 1 V.
+    A different gate metal slides the curve sideways, so this compares designs at equal leakage."""
+    v, i = idvg(run + '_VD100'); return float(np.interp(vth_cc(v, i, ioff) + swing_v, v, i))
 def have(*n): return all(os.path.exists(P(x)) for x in n)
 def has_dev(r): return have(r + '_VD005.log', r + '_VD100.log')
 
@@ -66,12 +70,16 @@ if __name__ == '__main__':
                 o = read_log(P(f'C2_VG{g:03d}.log')); print(f"  Knee at VG={g/100}: {knee(o['V']['drain'], abs(o['I']['drain'])):.3f} V, VG-Vth = {g/100 - vl:.3f} V")
     if have('D1_cgg.dat'):
         vg, c = read_dat(P('D1_cgg.dat')); print('\nSECTION 4'); chk('Accumulation Cgg', abs(c[np.argmin(vg)]) * 1e15, 6.2, 7.6, 'fF/um (CoxWL = 6.91)')
-    devs = [r for r in ('C1_L100', 'S6_L050', 'E1_L025', 'S6_L018', 'S6_L013', 'E1_L010', 'S4_R1', 'S4_R2', 'S4_R3', 'S4_R4', 'S7_T330', 'S7_T358') if has_dev(r)]
+    devs = [r for r in ('C1_L100', 'S6_L050', 'E1_L025', 'S6_L018', 'S6_L013', 'E1_L010', 'S4_R1', 'S4_R2', 'S4_R3', 'S4_R4', 'S4_R5', 'S7_T330', 'S7_T358') if has_dev(r)]
     if devs:
         print('\nDEVICE TABLE\n  run        Vth_low  Vth_high   DIBL     SS      Ioff       Ion')
         for r in devs:
             d = device(r); rows.append(d); print(f"  {r:9s} {d['Vth_low']:8.4f} {d['Vth_high']:8.4f} {d['DIBL']:8.1f} {d['SS']:7.1f} {d['Ioff']:10.3g} {d['Ion']:10.3g}")
             if not d['start_ok']: bad += 1; print('    CHECK: already above 1e-7 A/um at the first VD=1 point. Set a lower start voltage in make_decks.py')
+    fix = [r for r in ('E1_L010', 'S4_R1', 'S4_R2', 'S4_R3', 'S4_R4') if has_dev(r)]
+    if len(fix) == 5:
+        print('\nRESCUE AT EQUAL LEAKAGE (1e-10 A/um at VD=1, then a 1 V gate swing)')
+        for r in fix: print(f"  {r:9s} Ion {matched_ion(r)*1e6:6.0f} uA/um, {matched_ion(r)/matched_ion('E1_L010'):.1f} times the original")
     if has_dev('E1_L010'):
         d = device('E1_L010'); m = min(x for x in (d['Vth_low'], d['Vth_high']) if x == x) if d['Vth_low'] == d['Vth_low'] else float('nan')
         if d['Vth_high'] == d['Vth_high']:

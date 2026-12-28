@@ -105,6 +105,7 @@ def runs(e2vg):
     add(4, 'S3', 'beyond', {}, s, 'Body bias -0.5, -1, -2 V')
     add(4, 'S1', 'beyond', dict(mob=300), idvg('S1', 0, (.05,)), 'Constant mobility 300')
     # Gate 5: optional
+    add(5, 'S4_R5', 'optional', dict(L=.1, dg=.02, WF=4.75), idvg('S4_R5', -.5), 'Rescue: double gate with a retuned gate metal, 4.75 eV')
     add(5, 'S2_HF', 'optional', dict(cap=True), cv('S2_HF', 1e6), 'MOS capacitor, 1 MHz')
     add(5, 'S2_LF', 'optional', dict(cap=True), cv('S2_LF', 1e-2), 'MOS capacitor, 0.01 Hz')
     add(5.5, 'S5_L100', 'optional', {}, barrier('S5_L100', e2vg), 'Barrier landscape, L=1.0 (E2 gives L=0.10)')

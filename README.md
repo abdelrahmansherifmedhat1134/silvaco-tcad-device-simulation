@@ -66,3 +66,7 @@ To rerun the simulations, open the `.in` files in DeckBuild. The simulations wer
 | Hand analysis | The rest of Group G19 |
 
 Electronics and Communications Engineering, Ain Shams University, Fall 2026.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The ASTM G173 solar spectrum and the silicon optical constants (M. A. Green, 2008) belong to their sources.

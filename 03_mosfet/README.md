@@ -1,10 +1,10 @@
 # 3. MOSFET
 
-![Status](https://img.shields.io/badge/status-in%20progress-e08e1b)
+![Status](https://img.shields.io/badge/status-complete-2a9d6f)
 
 **The question:** what happens when a transistor shrinks from 1 µm to 0.10 µm, and how do you fix it?
 
-**Answer so far:** at 0.10 µm the drain takes over part of the gate's job and off-current rises almost 600,000 times. Two redesigns fix it, and at equal leakage they drive about **four times** the current of the original.
+**Answer:** at 0.10 µm the drain takes over part of the gate's job and off-current rises almost 600,000 times. Two redesigns fix it, and at equal leakage they drive about **four times** the current of the original.
 
 ![Rescue results](04_figures/14_rescue_ion_ioff.png)
 
@@ -69,7 +69,7 @@ Treating the simulated 1 µm transistor as an unknown chip, its terminal curves 
 
 ![Reverse engineering](04_figures/15_reverse_engineering.png)
 
-## Plan
+## Steps
 
 1. **Foundation:** structure, mesh and a smoke test
 2. **Long channel:** bands, transfer and output curves, C–V

@@ -2,7 +2,7 @@
 
 # Silvaco TCAD Device Simulation
 
-![ATLAS](https://img.shields.io/badge/simulator-Silvaco%20ATLAS-2458a6) ![Python](https://img.shields.io/badge/analysis-Python-2a9d6f) ![Status](https://img.shields.io/badge/MOSFET-in%20progress-e08e1b)
+![ATLAS](https://img.shields.io/badge/simulator-Silvaco%20ATLAS-2458a6) ![Python](https://img.shields.io/badge/analysis-Python-2a9d6f) ![Status](https://img.shields.io/badge/projects-complete-2a9d6f)
 
 Three silicon devices simulated in Silvaco ATLAS, each checked against hand analysis. Built for Advanced Semiconductor Devices (ECE314s) at Ain Shams University.
 
@@ -10,7 +10,7 @@ Three silicon devices simulated in Silvaco ATLAS, each checked against hand anal
 | --- | --- | --- |
 | [**1. PN junction**](01_pn_junction) | Complete | Peak field within 6% of theory at every bias; breakdown at −56.3 V |
 | [**2. Solar cell**](02_solar_cell) | Complete | Analytical model predicts J<sub>sc</sub> within 0.1% of ATLAS |
-| [**3. MOSFET**](03_mosfet) | In progress | A failing 0.10 µm transistor, redesigned to drive 4 times more current at equal leakage |
+| [**3. MOSFET**](03_mosfet) | Complete | A failing 0.10 µm transistor, redesigned to drive 4 times more current at equal leakage |
 
 ## Highlights
 
@@ -54,7 +54,7 @@ python 02_solar_cell/scripts/theory.py
 python 02_solar_cell/scripts/plot_figures.py
 ```
 
-To rerun the simulations, open the `.in` files in DeckBuild. Projects 1 and 2 were run in ATLAS 5.26.1.R. Raw ATLAS outputs are left out because the decks regenerate them.
+To rerun the simulations, open the `.in` files in DeckBuild. The simulations were run in ATLAS 5.26.1.R. Raw ATLAS outputs are left out because the decks regenerate them.
 
 ## Contributions
 
@@ -62,6 +62,7 @@ To rerun the simulations, open the `.in` files in DeckBuild. Projects 1 and 2 we
 | --- | --- |
 | PN junction simulation | Yossef Medhat |
 | Solar cell simulation | Abdelrahman Sherif |
-| Hand analysis for both | The rest of Group G19 |
+| MOSFET simulation and redesigns | Abdelrahman Sherif |
+| Hand analysis | The rest of Group G19 |
 
 Electronics and Communications Engineering, Ain Shams University, Fall 2026.

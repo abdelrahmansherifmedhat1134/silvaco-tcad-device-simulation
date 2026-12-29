@@ -9,6 +9,7 @@ private/
 _to_delete/
 # Course and private material
 *.pdf
+!03_mosfet/05_report/MOSFET_Report.pdf
 *.docx
 # Python and system
 __pycache__/

@@ -6,6 +6,8 @@
 
 **Answer:** at 0.10 µm the drain takes over part of the gate's job and off-current rises almost 600,000 times. Two redesigns fix it, and at equal leakage they drive about **four times** the current of the original.
 
+**[Read the full report (PDF)](05_report/MOSFET_Report.pdf)**: simulation results, version 1. The comparison with hand analysis will be added in the next version.
+
 ![Rescue results](04_figures/14_rescue_ion_ioff.png)
 
 | L (µm) | V<sub>th</sub> at V<sub>D</sub> = 0.05 V | V<sub>th</sub> at V<sub>D</sub> = 1 V | DIBL (mV/V) | SS (mV/dec) | I<sub>OFF</sub> (A/µm) |
